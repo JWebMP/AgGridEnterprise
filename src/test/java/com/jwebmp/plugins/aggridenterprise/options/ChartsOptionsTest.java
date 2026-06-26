@@ -1,6 +1,6 @@
 package com.jwebmp.plugins.aggridenterprise.options;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.jwebmp.plugins.aggridenterprise.options.modules.ChartsOptions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

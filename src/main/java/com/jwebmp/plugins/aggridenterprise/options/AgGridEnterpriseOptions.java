@@ -52,7 +52,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         // Defensive copy: return a new instance so callers cannot mutate internal state
         try
         {
-            com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
+            tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
             byte[] json = mapper.writeValueAsBytes(ent);
             return mapper.readValue(json, AgGridEnterpriseColumnDef.class);
         }

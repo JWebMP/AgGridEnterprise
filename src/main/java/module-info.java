@@ -23,7 +23,7 @@ module com.jwebmp.plugins.aggridenterprise {
     requires com.jwebmp.core;
     requires com.jwebmp.core.angular;
     requires com.guicedee.guicedinjection;
-    requires com.fasterxml.jackson.databind;
+    requires tools.jackson.databind;
     requires static lombok;
 
     requires org.mapstruct;
@@ -33,14 +33,14 @@ module com.jwebmp.plugins.aggridenterprise {
 
     //uses IPageConfigurator;
 
-    opens com.jwebmp.plugins.aggridenterprise to com.google.guice, com.fasterxml.jackson.databind, com.jwebmp.core, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.charts to com.google.guice, com.fasterxml.jackson.databind, com.jwebmp.core, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.modules to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.mapping to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.find to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.setfilter to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.multifilter to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.cellselection to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.advancedfilter to com.fasterxml.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise to com.google.guice, tools.jackson.databind, com.jwebmp.core, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.charts to com.google.guice, tools.jackson.databind, com.jwebmp.core, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.modules to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.mapping to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.find to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.setfilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.multifilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.cellselection to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.advancedfilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
 }
