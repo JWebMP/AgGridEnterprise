@@ -35,4 +35,54 @@ class AgGridEnterpriseOptionsTest
 				assertEquals(json.indexOf("\"pivotMode\""), json.lastIndexOf("\"pivotMode\""));
 				
 		}
+
+		@Test
+		void configureRowGroupingAfterCommercialModuleAssignment()
+		{
+				AgGridEnterpriseOptions<?> agGridEnterpriseOptions = new AgGridEnterpriseOptions<>();
+				agGridEnterpriseOptions.setRowGrouping(new com.jwebmp.plugins.aggrid.options.RowGroupingOptions<>()
+				                                      .setRowGroupPanelShow("always"));
+
+				agGridEnterpriseOptions.configureRowGrouping()
+				                       .setSuppressAggFuncInHeader(true);
+
+				String json = agGridEnterpriseOptions.toJson();
+				assertTrue(json.contains("rowGroupPanelShow"));
+				assertTrue(json.contains("suppressAggFuncInHeader"));
+				assertEquals(json.indexOf("\"rowGroupPanelShow\""), json.lastIndexOf("\"rowGroupPanelShow\""));
+		}
+
+		@Test
+		void concreteEnterpriseGridConvertsCommercialOptionsToEnterpriseModules()
+		{
+				com.jwebmp.plugins.aggrid.options.AgGridOptions<?> commercialOptions = new com.jwebmp.plugins.aggrid.options.AgGridOptions<>()
+					.setRowGrouping(new com.jwebmp.plugins.aggrid.options.RowGroupingOptions<>()
+						                .setRowGroupPanelShow("always"));
+				TestEnterpriseGrid grid = new TestEnterpriseGrid();
+				grid.setOptions(commercialOptions);
+
+				AgGridEnterpriseOptions<?> enterpriseOptions = grid.getOptions();
+				enterpriseOptions.configureRowGrouping()
+				                 .setSuppressAggFuncInHeader(true);
+
+				String json = enterpriseOptions.toJson();
+				assertTrue(json.contains("rowGroupPanelShow"));
+				assertTrue(json.contains("suppressAggFuncInHeader"));
+				assertEquals(json.indexOf("\"rowGroupPanelShow\""), json.lastIndexOf("\"rowGroupPanelShow\""));
+		}
+
+		static class TestEnterpriseGrid extends com.jwebmp.plugins.aggridenterprise.AgGridEnterprise<TestEnterpriseGrid>
+		{
+				@Override
+				public <T extends java.util.Collection<T> & com.guicedee.modules.services.jsonrepresentation.IJsonRepresentation<T>> T fetchData()
+				{
+						return null;
+				}
+
+				@Override
+				public String getRowIdFieldName()
+				{
+						return "id";
+				}
+		}
 }

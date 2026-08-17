@@ -172,6 +172,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
 								{
 									// copy basic options into enterprise container if needed
 										var opts = AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseOptions(super.getOptions());
+										opts.normalizeEnterpriseModules();
 										super.setOptions(opts);
 										return opts;
 								}

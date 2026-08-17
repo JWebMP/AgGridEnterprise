@@ -1,6 +1,7 @@
 package com.jwebmp.plugins.aggridenterprise.options.modules;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -15,7 +16,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
 {
-    private J parent;
+    @JsonIgnore
+    private transient J parent;
 
     /**
      * Allow dragging columns from the columns tool panel to the grid to show/hide them.

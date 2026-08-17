@@ -1,6 +1,7 @@
 package com.jwebmp.plugins.aggridenterprise.options.modules;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -16,7 +17,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class RangeSelectionOptions<J extends RangeSelectionOptions<J>>
 {
-    private J parent;
+    @JsonIgnore
+    private transient J parent;
 
     /**
      * Enable range selection. Allows users to select multiple cells by dragging or shift-clicking.

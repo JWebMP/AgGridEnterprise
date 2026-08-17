@@ -1,6 +1,7 @@
 package com.jwebmp.plugins.aggridenterprise.options.modules;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -14,14 +15,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 @JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
+        extends com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<J>
 {
-    private J parent;
-
-    /**
-     * Enable the advanced filter builder UI. Provides visual filter construction interface.
-     */
-    @JsonProperty("enableAdvancedFilter")
-    private Boolean enableAdvancedFilter;
+    @JsonIgnore
+    private transient J parent;
 
     /**
      * Include hidden columns in the advanced filter builder. By default, hidden columns are excluded.
@@ -37,24 +34,10 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
     private Object advancedFilterParent;
 
     /**
-     * Configuration parameters for the advanced filter builder UI.
-     * Controls behavior, appearance, and validation.
-     */
-    @JsonProperty("advancedFilterBuilderParams")
-    private Object advancedFilterBuilderParams;
-
-    /**
      * Initial advanced filter parameters. Sets the starting filter state.
      */
     @JsonProperty("advancedFilterParams")
     private Object advancedFilterParams;
-
-    /**
-     * Enterprise cell selection configuration. Controls how cells can be selected in the grid.
-     * Can be Boolean true/false or configuration object.
-     */
-    @JsonProperty("cellSelection")
-    private Object cellSelection;
 
     // ===== Constructors & Parent Management =====
 
@@ -90,17 +73,6 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getEnableAdvancedFilter()
-    {
-        return enableAdvancedFilter;
-    }
-
-    public AdvancedFilteringOptions<J> setEnableAdvancedFilter(Boolean enableAdvancedFilter)
-    {
-        this.enableAdvancedFilter = enableAdvancedFilter;
-        return this;
-    }
-
     public Boolean getIncludeHiddenColumnsInAdvancedFilter()
     {
         return includeHiddenColumnsInAdvancedFilter;
@@ -123,17 +95,6 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
         return this;
     }
 
-    public Object getAdvancedFilterBuilderParams()
-    {
-        return advancedFilterBuilderParams;
-    }
-
-    public AdvancedFilteringOptions<J> setAdvancedFilterBuilderParams(Object advancedFilterBuilderParams)
-    {
-        this.advancedFilterBuilderParams = advancedFilterBuilderParams;
-        return this;
-    }
-
     public Object getAdvancedFilterParams()
     {
         return advancedFilterParams;
@@ -145,14 +106,4 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
         return this;
     }
 
-    public Object getCellSelection()
-    {
-        return cellSelection;
-    }
-
-    public AdvancedFilteringOptions<J> setCellSelection(Object cellSelection)
-    {
-        this.cellSelection = cellSelection;
-        return this;
-    }
 }

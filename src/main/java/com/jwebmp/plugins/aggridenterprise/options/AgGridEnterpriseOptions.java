@@ -13,7 +13,6 @@ import com.jwebmp.plugins.aggridenterprise.options.modules.AggregationOptions;
 import com.jwebmp.plugins.aggridenterprise.options.modules.ChartsOptions;
 import com.jwebmp.plugins.aggridenterprise.options.modules.PivotingOptions;
 import com.jwebmp.plugins.aggridenterprise.options.modules.RangeSelectionOptions;
-import com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions;
 import com.jwebmp.plugins.aggridenterprise.options.modules.ServerSideRowModelOptions;
 import com.jwebmp.plugins.aggridenterprise.options.modules.SideBarAndStatusBarOptions;
 import org.jspecify.annotations.Nullable;
@@ -25,6 +24,129 @@ import org.jspecify.annotations.Nullable;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> extends AgGridOptions<J>
 {
+    public AgGridEnterpriseOptions()
+    {
+        setServerSideRowModel(new ServerSideRowModelOptions<>());
+        setAdvancedFilter(new AdvancedFilteringOptions<>());
+        setRowPivoting(new PivotingOptions<>());
+        setRowGrouping(new com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<>());
+    }
+
+    @Override
+    public J setServerSideRowModel(com.jwebmp.plugins.aggrid.options.ServerSideRowModelOptions<?> serverSideRowModel)
+    {
+        return super.setServerSideRowModel(asEnterpriseModule(serverSideRowModel, new ServerSideRowModelOptions<>()));
+    }
+
+    @Override
+    public J setAdvancedFilter(com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<?> advancedFilter)
+    {
+        return super.setAdvancedFilter(asEnterpriseModule(advancedFilter, new AdvancedFilteringOptions<>()));
+    }
+
+    @Override
+    public J setRowGrouping(com.jwebmp.plugins.aggrid.options.RowGroupingOptions<?> rowGrouping)
+    {
+        return super.setRowGrouping(asEnterpriseModule(rowGrouping, new com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<>()));
+    }
+
+    @Override
+    public J setRowPivoting(com.jwebmp.plugins.aggrid.options.RowPivotingOptions<?> rowPivoting)
+    {
+        return super.setRowPivoting(asEnterpriseModule(rowPivoting, new PivotingOptions<>()));
+    }
+
+    /**
+     * Reinstalls enterprise module subclasses after external mappers copy inherited commercial modules.
+     */
+    public AgGridEnterpriseOptions<J> normalizeEnterpriseModules()
+    {
+        setServerSideRowModel(getServerSideRowModel());
+        setAdvancedFilter(getAdvancedFilter());
+        setRowGrouping(getRowGrouping());
+        setRowPivoting(getRowPivoting());
+        return this;
+    }
+
+    @SuppressWarnings("unchecked")
+    private <T> T asEnterpriseModule(Object source, T target)
+    {
+        if (source == null || target.getClass().isInstance(source))
+        {
+            return (T) source;
+        }
+        copyInheritedFields(source, target);
+        return target;
+    }
+
+    private void copyInheritedFields(Object source, Object target)
+    {
+        Class<?> type = source.getClass();
+        while (type != null && type != Object.class)
+        {
+            for (java.lang.reflect.Field field : type.getDeclaredFields())
+            {
+                int modifiers = field.getModifiers();
+                if (java.lang.reflect.Modifier.isStatic(modifiers) || java.lang.reflect.Modifier.isTransient(modifiers))
+                {
+                    continue;
+                }
+                try
+                {
+                    field.setAccessible(true);
+                    field.set(target, field.get(source));
+                }
+                catch (RuntimeException | IllegalAccessException ignored)
+                {
+                    // The target may not inherit every source field; only shared module fields are copied.
+                }
+            }
+            type = type.getSuperclass();
+        }
+        copySharedAccessors(source, target);
+    }
+
+    private void copySharedAccessors(Object source, Object target)
+    {
+        for (java.lang.reflect.Method getter : source.getClass().getMethods())
+        {
+            if (getter.getParameterCount() != 0 || getter.getDeclaringClass() == Object.class)
+            {
+                continue;
+            }
+            String name = getter.getName();
+            if (!name.startsWith("get") || name.equals("getClass") || name.equals("getParent"))
+            {
+                continue;
+            }
+            try
+            {
+                Object value = getter.invoke(source);
+                if (value == null)
+                {
+                    continue;
+                }
+                String setterName = "set" + name.substring(3);
+                for (java.lang.reflect.Method setter : target.getClass().getMethods())
+                {
+                    if (!setter.getName().equals(setterName) || setter.getParameterCount() != 1)
+                    {
+                        continue;
+                    }
+                    Class<?> parameterType = setter.getParameterTypes()[0];
+                    if (parameterType.isPrimitive() || parameterType.isAssignableFrom(value.getClass()))
+                    {
+                        setter.invoke(target, value);
+                        break;
+                    }
+                }
+            }
+            catch (ReflectiveOperationException | RuntimeException ignored)
+            {
+                // Best effort copy for shared commercial options.
+            }
+        }
+    }
 
     @Override
     public AgGridEnterpriseColumnDef<?> getDefaultColDef()
@@ -76,35 +198,11 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
     private ChartsOptions<?> charts = new ChartsOptions<>();
 
     /**
-     * Server-Side Row Model Configuration Module
-     * Encapsulates all SSRM options (serverSideDatasource, cacheBlockSize, suppressServerSideInfiniteScroll, etc.)
-     */
-    @JsonUnwrapped
-    private ServerSideRowModelOptions<?> serverSideRowModel = new ServerSideRowModelOptions<>();
-
-    // Note: Row Grouping is provided by the community superclass via @JsonUnwrapped.
-    // No duplicate field is declared here.
-
-    /**
      * Aggregation Functions Configuration Module
      * Encapsulates aggregation configuration (aggFuncs, aggregateOnlyChangedColumns, groupAggFiltering, etc.)
      */
     @JsonUnwrapped
     private AggregationOptions<?> aggregation = new AggregationOptions<>();
-
-    /**
-     * Pivot Mode Configuration Module
-     * Encapsulates all pivot options (pivotMode, pivotRowTotals, processPivotResultColDef, etc.)
-     */
-    @JsonUnwrapped
-    private PivotingOptions<?> pivoting = new PivotingOptions<>();
-
-    /**
-     * Advanced Filtering Configuration Module
-     * Encapsulates advanced filter builder and cell selection options
-     */
-    @JsonUnwrapped
-    private AdvancedFilteringOptions<?> advancedFiltering = new AdvancedFilteringOptions<>();
 
     /**
      * SideBar & StatusBar Configuration Module
@@ -139,12 +237,14 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      */
     public ServerSideRowModelOptions<?> serverSideRowModelOptions()
     {
-        return serverSideRowModel;
+        return (ServerSideRowModelOptions<?>) getServerSideRowModel();
     }
 
-    // Row grouping options are available via the superclass methods:
-    // - getRowGrouping()
-    // - configureRowGrouping()
+    @Override
+    public com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<?> configureRowGrouping()
+    {
+        return (com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<?>) getRowGrouping();
+    }
 
     /**
      * Configure aggregation function options.
@@ -163,7 +263,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      */
     public PivotingOptions<?> configurePivoting()
     {
-        return pivoting;
+        return (PivotingOptions<?>) getRowPivoting();
     }
 
     /**
@@ -173,7 +273,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      */
     public AdvancedFilteringOptions<?> configureAdvancedFiltering()
     {
-        return advancedFiltering;
+        return (AdvancedFilteringOptions<?>) getAdvancedFilter();
     }
 
     /**
