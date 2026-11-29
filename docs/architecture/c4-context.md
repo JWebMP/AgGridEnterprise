@@ -18,7 +18,7 @@ graph TB
     
     Browser["<b>Web Browser</b><br/>ag-grid-enterprise loaded<br/>Charts, Range, Row Groups rendered"]
     
-    GuicedEE["<b>GuicedEE</b><br/>Dependency Injection<br/>IPageConfigurator, Module Wiring"]
+    Guiced["<b>Guiced</b><br/>Dependency Injection<br/>IPageConfigurator, Module Wiring"]
     
     User -->|uses| JWebMP
     JWebMP -->|depends on| AgGridCommunity
@@ -27,8 +27,8 @@ graph TB
     JWebMP -->|generates TS Code| Angular
     Angular -->|loads| AgGridJS
     Angular -->|sends to| Browser
-    AgGridEnt -->|uses| GuicedEE
-    GuicedEE -->|wires| AgGridJS
+    AgGridEnt -->|uses| Guiced
+    Guiced -->|wires| AgGridJS
     AgGridJS -->|renders| Browser
     Browser -->|displays| User
 ```
@@ -39,7 +39,7 @@ graph TB
 - **JWebMP Core** — Foundation framework providing Component model, Fluent builders, TS code generation
 - **AgGridEnterprise Plugin** — This plugin; extends community AgGrid and adds Enterprise-only options (Charts, Range Selection, Row Groups, Server-Side Model, etc.)
 - **AgGrid Community Plugin** — Base JWebMP plugin for AG Grid community; provides grid options, column definitions, events
-- **GuicedEE** — Dependency injection and module discovery; IPageConfigurator boots enterprise dependencies
+- **Guiced** — Dependency injection and module discovery; IPageConfigurator boots enterprise dependencies
 - **Angular** — Frontend runtime; hosts ag-grid-angular component and registers ag-grid-enterprise modules
 - **AG Grid Enterprise (JS)** — Official AG Grid Enterprise npm package; provides Charts, Range, Row Groups, Status Bar, etc.
 - **Browser** — Runtime execution; renders grid, charts, and interactive features

@@ -36,7 +36,7 @@ See **[erd-enterprise-options.md](erd-enterprise-options.md)** — Options class
 
 - **CRTP Fluent API** — AgGridEnterprise<T> and option setters return `this` for method chaining (no Lombok @Builder per project CRTP strategy)
 - **Typed Enums & POJOs** — Enterprise options modeled as strongly-typed classes instead of raw Object/Map to ensure compile-time safety
-- **Annotation-Driven Boot** — GuicedEE IPageConfigurator and ModuleRegistry pattern for dependency injection and automatic module discovery
+- **Annotation-Driven Boot** — Guiced IPageConfigurator and ModuleRegistry pattern for dependency injection and automatic module discovery
 - **MapStruct for Data Binding** — Transformations between domain models and AG Grid JSON contracts
 - **Jackson Configuration** — @JsonAutoDetect field visibility, @JsonInclude NON_NULL for clean JSON serialization
 

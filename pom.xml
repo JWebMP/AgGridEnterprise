@@ -41,7 +41,7 @@
             <artifactId>typescript-client</artifactId>
         </dependency>
 
-        <!-- MapStruct (GuicedEE modular coordinates) -->
+        <!-- MapStruct (Guiced modular coordinates) -->
         <dependency>
             <groupId>guiced.net.services</groupId>
             <artifactId>mapstruct</artifactId>

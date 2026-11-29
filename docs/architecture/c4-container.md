@@ -8,7 +8,7 @@ graph TB
         CoreAPI["<b>Enterprise Options API</b><br/>AgGridEnterpriseOptions<br/>Fluent setters, typed DTOs<br/>Charts, Range, SideBar, StatusBar"]
         Enums["<b>Enums & Models</b><br/>RowModelType, PanelShow<br/>ChartTheme, SideBarDef<br/>StatusBarDef, etc."]
         ConfigProv["<b>Page Configurator</b><br/>AgGridEnterprisePageConfigurator<br/>Boots enterprise npm deps<br/>Registers AllEnterpriseModule"]
-        ModuleScan["<b>Module Scanner</b><br/>AgGridEnterpriseModuleScanInclusion<br/>GuicedEE discovery<br/>@Service registration"]
+        ModuleScan["<b>Module Scanner</b><br/>AgGridEnterpriseModuleScanInclusion<br/>Guiced discovery<br/>@Service registration"]
         Mappers["<b>MapStruct Mappers</b><br/>Domain ↔ JSON contracts<br/>Options transformation"]
     end
     
@@ -67,10 +67,10 @@ graph TB
 - IPageConfigurator implementation
 - Boots enterprise npm dependency (`ag-grid-enterprise`)
 - Registers `AllEnterpriseModule` with Angular ModuleRegistry
-- Declared via Java @Service; auto-discovered by GuicedEE
+- Declared via Java @Service; auto-discovered by Guiced
 
 **Module Scanner**
-- GuicedEE `IGuiceScanModuleInclusions` implementation
+- Guiced `IGuiceScanModuleInclusions` implementation
 - Enables DI and classpath scanning for enterprise features
 
 **MapStruct Mappers**

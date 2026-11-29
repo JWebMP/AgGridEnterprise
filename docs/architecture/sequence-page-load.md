@@ -7,7 +7,7 @@ sequenceDiagram
     actor Dev as Developer
     participant Java as Java<br/>AgGridEnterprise
     participant Conf as PageConfigurator<br/>Boot
-    participant GuicedEE as GuicedEE<br/>Module Discovery
+    participant Guiced as Guiced<br/>Module Discovery
     participant TS as TypeScript<br/>Code Gen
     participant Angular as Angular<br/>Runtime
     participant Registry as ModuleRegistry<br/>AllEnterpriseModule
@@ -20,10 +20,10 @@ sequenceDiagram
     Java->>Conf: PageConfigurator auto-discovered<br/>(IPageConfigurator provider)
     activate Conf
     
-    Conf->>GuicedEE: Scan for module inclusions<br/>IGuiceScanModuleInclusions
-    activate GuicedEE
-    GuicedEE-->>Conf: AgGridEnterpriseModuleScanInclusion
-    deactivate GuicedEE
+    Conf->>Guiced: Scan for module inclusions<br/>IGuiceScanModuleInclusions
+    activate Guiced
+    Guiced-->>Conf: AgGridEnterpriseModuleScanInclusion
+    deactivate Guiced
     
     Conf->>TS: Add npm dependency<br/>ag-grid-enterprise
     activate TS
@@ -73,7 +73,7 @@ public class MyGrid extends AgGridEnterprise<MyGrid> {
 
 ### 2. Boot Phase (PageConfigurator)
 When JWebMP application starts:
-- GuicedEE discovers `AgGridEnterprisePageConfigurator` (implements `IPageConfigurator`)
+- Guiced discovers `AgGridEnterprisePageConfigurator` (implements `IPageConfigurator`)
 - Configurator is invoked before Angular code generation
 - Action: Adds `ag-grid-enterprise` npm dependency to `package.json`
 - Action: Ensures `AllEnterpriseModule` is registered in generated TS index
