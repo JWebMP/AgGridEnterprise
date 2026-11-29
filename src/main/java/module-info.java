@@ -18,29 +18,69 @@ module com.jwebmp.plugins.aggridenterprise {
 
     requires transitive com.jwebmp.plugins.aggrid;
     requires transitive com.jwebmp.plugins.agchartsenterprise;
-
     requires com.jwebmp.client;
     requires com.jwebmp.core;
     requires com.jwebmp.core.angular;
     requires com.guicedee.guicedinjection;
     requires tools.jackson.databind;
     requires static lombok;
-
     requires org.mapstruct;
 
-    provides IPageConfigurator with AgGridEnterprisePageConfigurator;
-    provides IGuiceScanModuleInclusions with AgGridEnterpriseModuleScanInclusion;
+    provides IPageConfigurator with
+            AgGridEnterprisePageConfigurator;
+    provides IGuiceScanModuleInclusions with
+            AgGridEnterpriseModuleScanInclusion;
 
-    //uses IPageConfigurator;
+    // uses IPageConfigurator;
 
-    opens com.jwebmp.plugins.aggridenterprise to com.google.guice, tools.jackson.databind, com.jwebmp.core, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.charts to com.google.guice, tools.jackson.databind, com.jwebmp.core, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.modules to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.mapping to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.find to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.setfilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.multifilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.cellselection to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
-    opens com.jwebmp.plugins.aggridenterprise.options.advancedfilter to tools.jackson.databind, com.jwebmp.core, com.google.guice, org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.charts to
+            com.google.guice,
+            tools.jackson.databind,
+            com.jwebmp.core,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.modules to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.mapping to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.find to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.setfilter to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.multifilter to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.cellselection to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
+    opens com.jwebmp.plugins.aggridenterprise.options.advancedfilter to
+            tools.jackson.databind,
+            com.jwebmp.core,
+            com.google.guice,
+            org.mapstruct;
 }

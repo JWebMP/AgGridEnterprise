@@ -13,10 +13,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RangeSelectionOptions<J extends RangeSelectionOptions<J>>
-{
+public class RangeSelectionOptions<J extends RangeSelectionOptions<J>> {
     @JsonIgnore
     private transient J parent;
 
@@ -28,12 +30,9 @@ public class RangeSelectionOptions<J extends RangeSelectionOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public RangeSelectionOptions()
-    {
-    }
+    public RangeSelectionOptions() {}
 
-    public RangeSelectionOptions(J parent)
-    {
+    public RangeSelectionOptions(J parent) {
         this.parent = parent;
     }
 
@@ -42,31 +41,26 @@ public class RangeSelectionOptions<J extends RangeSelectionOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public RangeSelectionOptions<J> setParent(J parent)
-    {
+    public RangeSelectionOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getEnableRangeSelection()
-    {
+    public Boolean getEnableRangeSelection() {
         return enableRangeSelection;
     }
 
-    public RangeSelectionOptions<J> setEnableRangeSelection(Boolean enableRangeSelection)
-    {
+    public RangeSelectionOptions<J> setEnableRangeSelection(Boolean enableRangeSelection) {
         this.enableRangeSelection = enableRangeSelection;
         return this;
     }

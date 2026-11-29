@@ -37,8 +37,7 @@ import java.util.List;
         """)
 @NgAfterViewInit("this.applySuppressAggFuncInHeader(); this.initCrossFilterCharts(); this.initRangeCharts();")
 @SuppressWarnings("unchecked")
-public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends AgGrid<J>
-{
+public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends AgGrid<J> {
     /**
      * When non-null, we will generate TypeScript to set the option via gridApi after view init.
      */
@@ -58,31 +57,27 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     // Stores range chart parameter object literals to be invoked after view init
     private final List<String> rangeChartsQueue = new ArrayList<>();
 
-    public AgGridEnterprise()
-    {
+    public AgGridEnterprise() {
         super();
     }
 
-    public AgGridEnterprise(String id)
-    {
+    public AgGridEnterprise(String id) {
         super();
         setID(id);
     }
 
     @Override
-    public java.util.List<String> fields()
-    {
+    public java.util.List<String> fields() {
         java.util.List<String> fields = super.fields();
-        if (this.suppressAggFuncInHeaderTs != null)
-        {
-            fields.add("suppressAggFuncInHeader: boolean = " + (this.suppressAggFuncInHeaderTs ? "true" : "false") + ";");
+        if (this.suppressAggFuncInHeaderTs != null) {
+            fields.add(
+                    "suppressAggFuncInHeader: boolean = " + (this.suppressAggFuncInHeaderTs ? "true" : "false") + ";");
         }
         return fields;
     }
 
     @Override
-    public java.util.List<String> methods()
-    {
+    public java.util.List<String> methods() {
         var s = super.methods();
         String id = getID();
         // Always add the helper; it will no-op if API is not present or TS field was not requested
@@ -96,10 +91,12 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                         console.error('applySuppressAggFuncInHeader failed', e);
                     }
                 }
-                """
-        ).formatted(id, (this.suppressAggFuncInHeaderTs != null)
-                ? "api.setGridOption('suppressAggFuncInHeader', this.suppressAggFuncInHeader);"
-                : "// no-op"));
+                """)
+                .formatted(
+                        id,
+                        (this.suppressAggFuncInHeaderTs != null)
+                                ? "api.setGridOption('suppressAggFuncInHeader', this.suppressAggFuncInHeader);"
+                                : "// no-op"));
 
         // Generate cross filter charts initializer
         s.add(("""
@@ -113,7 +110,15 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                     }
                 }
                 """)
-                .formatted(id, crossFilterChartsQueue.isEmpty() ? "// none queued" : String.join("\n", crossFilterChartsQueue.stream().map(p -> "api.createCrossFilterChart(" + p + ");").toList())));
+                .formatted(
+                        id,
+                        crossFilterChartsQueue.isEmpty()
+                                ? "// none queued"
+                                : String.join(
+                                        "\n",
+                                        crossFilterChartsQueue.stream()
+                                                .map(p -> "api.createCrossFilterChart(" + p + ");")
+                                                .toList())));
 
         // Generate range charts initializer
         s.add(("""
@@ -127,10 +132,18 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                     }
                 }
                 """)
-                .formatted(id, rangeChartsQueue.isEmpty() ? "// none queued" : String.join("\n", rangeChartsQueue.stream().map(p -> "api.createRangeChart(" + p + ");").toList())));
+                .formatted(
+                        id,
+                        rangeChartsQueue.isEmpty()
+                                ? "// none queued"
+                                : String.join(
+                                        "\n",
+                                        rangeChartsQueue.stream()
+                                                .map(p -> "api.createRangeChart(" + p + ");")
+                                                .toList())));
 
         // Add Chart Tool Panel open/close helpers for programmatic control
-        s.add( ("""
+        s.add(("""
                 openChartToolPanel(chartId?: string, panel?: 'settings' | 'data' | 'format') {
                     try {
                         const api = this.%s?.api;
@@ -149,10 +162,9 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                         console.error('closeChartToolPanel failed', e);
                     }
                 }
-                """ ).formatted(id, id) );
+                """).formatted(id, id));
 
-        if (this.fullContextMenuMethodBody != null)
-        {
+        if (this.fullContextMenuMethodBody != null) {
             s.add(this.fullContextMenuMethodBody);
         }
         return s;
@@ -162,20 +174,17 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * Returns options as AgGridEnterpriseOptions, lazily instantiating if needed
      */
     @Override
-    public AgGridEnterpriseOptions<?> getOptions()
-    {
-        if (super.getOptions() == null)
-        {
+    public AgGridEnterpriseOptions<?> getOptions() {
+        if (super.getOptions() == null) {
             super.setOptions(new AgGridEnterpriseOptions<>());
         }
-								if(!(super.getOptions() instanceof AgGridEnterpriseOptions<?>))
-								{
-									// copy basic options into enterprise container if needed
-										var opts = AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseOptions(super.getOptions());
-										opts.normalizeEnterpriseModules();
-										super.setOptions(opts);
-										return opts;
-								}
+        if (!(super.getOptions() instanceof AgGridEnterpriseOptions<?>)) {
+            // copy basic options into enterprise container if needed
+            var opts = AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseOptions(super.getOptions());
+            opts.normalizeEnterpriseModules();
+            super.setOptions(opts);
+            return opts;
+        }
         return (AgGridEnterpriseOptions) super.getOptions();
     }
 
@@ -184,8 +193,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Enable integrated charts (enterprise)
      */
-    public J enableCharts()
-    {
+    public J enableCharts() {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureCharts().setEnableCharts(true);
         addAttribute("[enableCharts]", "true");
         return (J) this;
@@ -194,8 +202,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Enable range selection for charts and copy
      */
-    public J enableRangeSelection()
-    {
+    public J enableRangeSelection() {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureRangeSelection().setEnableRangeSelection(true);
         addAttribute("[enableRangeSelection]", "true");
         return (J) this;
@@ -204,20 +211,20 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Configure a simple sidebar preset: filters and columns
      */
-    public J sideBarFiltersAndColumns()
-    {
-        ((AgGridEnterpriseOptions<?>) getOptions()).configureSideBarAndStatusBar().setSideBar("'filters,columns'");
+    public J sideBarFiltersAndColumns() {
+        ((AgGridEnterpriseOptions<?>) getOptions())
+                .configureSideBarAndStatusBar()
+                .setSideBar("'filters,columns'");
         addAttribute("[sideBar]", "['filters','columns']");
         return (J) this;
     }
 
     /**
      * Show row group panel always
-    /**
+     * /**
      * Show row group panel always
      */
-    public J showRowGroupPanel()
-    {
+    public J showRowGroupPanel() {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureRowGrouping().setRowGroupPanelShow("always");
         addAttribute("rowGroupPanelShow", "always");
         return (J) this;
@@ -226,8 +233,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Enable server-side row model
      */
-    public J useServerSideRowModel()
-    {
+    public J useServerSideRowModel() {
         addAttribute("rowModelType", "serverSide");
         return (J) this;
     }
@@ -238,11 +244,11 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param suppressInfiniteScroll true to disable infinite scrolling; false or null to use default (enabled)
      * @return this
      */
-    public J suppressServerSideInfiniteScroll(Boolean suppressInfiniteScroll)
-    {
-        ((AgGridEnterpriseOptions<?>) getOptions()).serverSideRowModelOptions().setSuppressServerSideInfiniteScroll(suppressInfiniteScroll);
-        if (suppressInfiniteScroll != null)
-        {
+    public J suppressServerSideInfiniteScroll(Boolean suppressInfiniteScroll) {
+        ((AgGridEnterpriseOptions<?>) getOptions())
+                .serverSideRowModelOptions()
+                .setSuppressServerSideInfiniteScroll(suppressInfiniteScroll);
+        if (suppressInfiniteScroll != null) {
             addAttribute("[suppressServerSideInfiniteScroll]", suppressInfiniteScroll ? "true" : "false");
         }
         return (J) this;
@@ -255,11 +261,9 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param allow true to enable unbalanced groups; false or null to use default (disabled)
      * @return this
      */
-    public J allowUnbalancedGroups(Boolean allow)
-    {
+    public J allowUnbalancedGroups(Boolean allow) {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureRowGrouping().setGroupAllowUnbalanced(allow);
-        if (allow != null)
-        {
+        if (allow != null) {
             addAttribute("[groupAllowUnbalanced]", allow ? "true" : "false");
         }
         return (J) this;
@@ -271,11 +275,9 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param suppress true to hide chart tool panels button; false or null to use default (visible)
      * @return this
      */
-    public J suppressChartToolPanelsButton(Boolean suppress)
-    {
+    public J suppressChartToolPanelsButton(Boolean suppress) {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureCharts().setSuppressChartToolPanelsButton(suppress);
-        if (suppress != null)
-        {
+        if (suppress != null) {
             addAttribute("[suppressChartToolPanelsButton]", suppress ? "true" : "false");
         }
         return (J) this;
@@ -296,10 +298,8 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * Provide a TypeScript object literal string conforming to CreateCrossFilterChartParams.
      * Example: "{ chartType: 'pie', cellRange: { columns: ['salesRep','sale'] }, aggFunc: 'sum' }"
      */
-    public J createCrossFilterChart(String paramsTsLiteral)
-    {
-        if (paramsTsLiteral != null && !paramsTsLiteral.isBlank())
-        {
+    public J createCrossFilterChart(String paramsTsLiteral) {
+        if (paramsTsLiteral != null && !paramsTsLiteral.isBlank()) {
             crossFilterChartsQueue.add(paramsTsLiteral);
         }
         return (J) this;
@@ -310,10 +310,8 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * Provide a TypeScript object literal string conforming to CreateRangeChartParams.
      * Example: "{ chartType: 'line', cellRange: { columns: ['date','avgTemp'] }, suppressChartRanges: true }"
      */
-    public J createRangeChart(String paramsTsLiteral)
-    {
-        if (paramsTsLiteral != null && !paramsTsLiteral.isBlank())
-        {
+    public J createRangeChart(String paramsTsLiteral) {
+        if (paramsTsLiteral != null && !paramsTsLiteral.isBlank()) {
             rangeChartsQueue.add(paramsTsLiteral);
         }
         return (J) this;
@@ -323,25 +321,22 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * Helper to build a simple params object literal for charts using only columns and chartType.
      * aggFunc is optional and defaults to 'sum' if not provided.
      */
-    public J createCrossFilterChart(String chartType, String[] columns, String aggFunc)
-    {
+    public J createCrossFilterChart(String chartType, String[] columns, String aggFunc) {
         String agg = (aggFunc == null || aggFunc.isBlank()) ? "'sum'" : ("'" + aggFunc.replace("'", "\\'") + "'");
         String cols = "['" + String.join("','", columns) + "']";
-        String literal = "{ chartType: '" + chartType.replace("'", "\\'") + "', cellRange: { columns: " + cols + " }, aggFunc: " + agg + " }";
+        String literal = "{ chartType: '" + chartType.replace("'", "\\'") + "', cellRange: { columns: " + cols
+                + " }, aggFunc: " + agg + " }";
         return createCrossFilterChart(literal);
     }
 
     /**
      * Overload that accepts a full Java object hierarchy for chart params.
      */
-    public J createCrossFilterChart(com.jwebmp.plugins.aggridenterprise.charts.CreateCrossFilterChartParams params)
-    {
-        if (params != null)
-        {
+    public J createCrossFilterChart(com.jwebmp.plugins.aggridenterprise.charts.CreateCrossFilterChartParams params) {
+        if (params != null) {
             // Use JavaScriptPart JSON string (already preserves raw fields via @JsonRawValue)
             String literal = params.toString();
-            if (literal != null && !literal.isBlank())
-            {
+            if (literal != null && !literal.isBlank()) {
                 crossFilterChartsQueue.add(literal);
             }
         }
@@ -351,13 +346,10 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Overload that accepts a full Java object hierarchy for RANGE chart params.
      */
-    public J createRangeChart(com.jwebmp.plugins.aggridenterprise.charts.CreateRangeChartParams params)
-    {
-        if (params != null)
-        {
+    public J createRangeChart(com.jwebmp.plugins.aggridenterprise.charts.CreateRangeChartParams params) {
+        if (params != null) {
             String literal = params.toString();
-            if (literal != null && !literal.isBlank())
-            {
+            if (literal != null && !literal.isBlank()) {
                 rangeChartsQueue.add(literal);
             }
         }
@@ -367,52 +359,48 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Convenience helper for simple range charts.
      */
-    public J createRangeChart(String chartType, String[] columns)
-    {
+    public J createRangeChart(String chartType, String[] columns) {
         String cols = "['" + String.join("','", columns) + "']";
         String literal = "{ chartType: '" + chartType.replace("'", "\\'") + "', cellRange: { columns: " + cols + " } }";
         return createRangeChart(literal);
     }
 
     // Convenience builders for common cross-filter charts
-    public J pieCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs)
-    {
-        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange().setColumns(java.util.List.of(categoryField, seriesField));
+    public J pieCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs) {
+        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange()
+                .setColumns(java.util.List.of(categoryField, seriesField));
         var p = new com.jwebmp.plugins.aggridenterprise.charts.CreateCrossFilterChartParams()
                 .setChartType("pie")
                 .setCellRange(range)
                 .setAggFunc(aggFunc == null || aggFunc.isBlank() ? "sum" : aggFunc)
                 .setSort(false);
-        if (containerTs != null && !containerTs.isBlank())
-        {
+        if (containerTs != null && !containerTs.isBlank()) {
             p.setChartContainerTs(containerTs);
         }
         return createCrossFilterChart(p);
     }
 
-    public J barCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs)
-    {
-        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange().setColumns(java.util.List.of(categoryField, seriesField));
+    public J barCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs) {
+        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange()
+                .setColumns(java.util.List.of(categoryField, seriesField));
         var p = new com.jwebmp.plugins.aggridenterprise.charts.CreateCrossFilterChartParams()
                 .setChartType("bar")
                 .setCellRange(range)
                 .setAggFunc(aggFunc == null || aggFunc.isBlank() ? "sum" : aggFunc);
-        if (containerTs != null && !containerTs.isBlank())
-        {
+        if (containerTs != null && !containerTs.isBlank()) {
             p.setChartContainerTs(containerTs);
         }
         return createCrossFilterChart(p);
     }
 
-    public J columnCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs)
-    {
-        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange().setColumns(java.util.List.of(categoryField, seriesField));
+    public J columnCrossFilter(String categoryField, String seriesField, String aggFunc, String containerTs) {
+        var range = new com.jwebmp.plugins.aggridenterprise.charts.ChartParamsCellRange()
+                .setColumns(java.util.List.of(categoryField, seriesField));
         var p = new com.jwebmp.plugins.aggridenterprise.charts.CreateCrossFilterChartParams()
                 .setChartType("column")
                 .setCellRange(range)
                 .setAggFunc(aggFunc == null || aggFunc.isBlank() ? "sum" : aggFunc);
-        if (containerTs != null && !containerTs.isBlank())
-        {
+        if (containerTs != null && !containerTs.isBlank()) {
             p.setChartContainerTs(containerTs);
         }
         return createCrossFilterChart(p);
@@ -421,8 +409,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Set AG Grid Enterprise license key at runtime (if using licenseManager global)
      */
-    public @org.jspecify.annotations.NonNull J setEnterpriseLicenseKey(String key)
-    {
+    public @org.jspecify.annotations.NonNull J setEnterpriseLicenseKey(String key) {
         // provide a field to be picked up by custom boot code in apps; not enforced here
         getOptions();
         // expose as attribute for Angular binding if a user binds it
@@ -433,8 +420,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     // ----------------------------- Pivot Helpers -----------------------------
 
     /** Enable Pivot Mode on the grid. */
-    public J enablePivotMode()
-    {
+    public J enablePivotMode() {
         ((AgGridEnterpriseOptions<?>) getOptions()).configurePivoting().setPivotMode(true);
         addAttribute("[pivotMode]", "true");
         return (J) this;
@@ -443,12 +429,10 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Mark a column as a Row Group column. If the column def isn't enterprise, it will be converted.
      */
-    public J addRowGroup(String field)
-    {
+    public J addRowGroup(String field) {
         if (field == null) return (J) this;
         var col = ensureEnterpriseColDef(field);
-        if (col != null)
-        {
+        if (col != null) {
             col.setRowGroup(true);
             col.setEnableRowGroup(true);
         }
@@ -456,12 +440,10 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     }
 
     /** Mark a column as a Pivot column. */
-    public J addPivot(String field)
-    {
+    public J addPivot(String field) {
         if (field == null) return (J) this;
         var col = ensureEnterpriseColDef(field);
-        if (col != null)
-        {
+        if (col != null) {
             col.setPivot(true);
             col.setEnablePivot(true);
         }
@@ -469,15 +451,12 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     }
 
     /** Mark a column as a Value column with an aggregation function. */
-    public J addValueColumn(String field, String aggFunc)
-    {
+    public J addValueColumn(String field, String aggFunc) {
         if (field == null) return (J) this;
         var col = ensureEnterpriseColDef(field);
-        if (col != null)
-        {
+        if (col != null) {
             col.setEnableValue(true);
-            if (aggFunc != null && !aggFunc.isBlank())
-            {
+            if (aggFunc != null && !aggFunc.isBlank()) {
                 col.setAggFunc(aggFunc); // prefer string form
             }
         }
@@ -485,12 +464,9 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     }
 
     /** Clears pivot-specific flags on all columns. */
-    public J clearPivot()
-    {
-        if (getOptions().getColumnDefs() != null)
-        {
-            for (AgGridColumnDef<?> c : getOptions().getColumnDefs())
-            {
+    public J clearPivot() {
+        if (getOptions().getColumnDefs() != null) {
+            for (AgGridColumnDef<?> c : getOptions().getColumnDefs()) {
                 AgGridEnterpriseColumnDef<?> ent = (c instanceof AgGridEnterpriseColumnDef)
                         ? (AgGridEnterpriseColumnDef<?>) c
                         : AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseColDef(c);
@@ -507,17 +483,13 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Utility: ensure the column def for the given field is an enterprise column def, replacing the list entry if necessary.
      */
-    private AgGridEnterpriseColumnDef<?> ensureEnterpriseColDef(String field)
-    {
+    private AgGridEnterpriseColumnDef<?> ensureEnterpriseColDef(String field) {
         if (getOptions().getColumnDefs() == null) return null;
         List<AgGridColumnDef<?>> defs = getOptions().getColumnDefs();
-        for (int i = 0; i < defs.size(); i++)
-        {
+        for (int i = 0; i < defs.size(); i++) {
             AgGridColumnDef<?> c = defs.get(i);
-            if (field.equals(c.getField()))
-            {
-                if (c instanceof AgGridEnterpriseColumnDef)
-                {
+            if (field.equals(c.getField())) {
+                if (c instanceof AgGridEnterpriseColumnDef) {
                     return (AgGridEnterpriseColumnDef<?>) c;
                 }
                 AgGridEnterpriseColumnDef<?> ent = AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseColDef(c);
@@ -534,8 +506,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return this
      */
-    public J showRowNumbers()
-    {
+    public J showRowNumbers() {
         return showRowNumbers(true, 60);
     }
 
@@ -546,8 +517,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param widthPx    width in pixels (approx)
      * @return this
      */
-    public J showRowNumbers(boolean pinnedLeft, int widthPx)
-    {
+    public J showRowNumbers(boolean pinnedLeft, int widthPx) {
         AgGridColumnDef<?> rn = new AgGridColumnDef<>()
                 .setHeaderName("#")
                 .setSortable(false)
@@ -556,23 +526,20 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                 .setWidth(widthPx)
                 .setCellClass("ag-row-number-cell");
         rn.setValueGetterExpression("node.rowIndex + 1");
-        if (pinnedLeft)
-        {
+        if (pinnedLeft) {
             rn.setPinned("left");
             rn.setLockPosition("left");
             rn.setLockPinned(true);
         }
         // Prepend to columnDefs
         var cols = getOptions().getColumnDefs();
-        if (cols != null)
-        {
+        if (cols != null) {
             cols.add(0, rn);
         }
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowDefaultContextMenu()
-    {
+    public @org.jspecify.annotations.NonNull J setShowDefaultContextMenu() {
         // Bind to the annotated TS method via Angular HTML property
         // This approach uses Angular property binding which takes precedence over JS option
         addAttribute("[getContextMenuItems]", "getContextMenuItems");
@@ -593,8 +560,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return this
      */
-    public J configureFullContextMenu()
-    {
+    public J configureFullContextMenu() {
         // Ensure features commonly required by menu items are enabled
         enableCharts();
         enableRangeSelection();
@@ -640,8 +606,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                   if (cleaned[cleaned.length - 1] === 'separator') { cleaned.pop(); }
                   return cleaned;
                 }
-                """
-        ).formatted(this.fullContextMenuMethodName);
+                """).formatted(this.fullContextMenuMethodName);
         addAttribute("[getContextMenuItems]", this.fullContextMenuMethodName);
         return (J) this;
     }
@@ -659,8 +624,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return this
      */
-    public J configureUserFeaturedContextMenu()
-    {
+    public J configureUserFeaturedContextMenu() {
         // Ensure features commonly required by menu items are enabled
         enableCharts();
         enableRangeSelection();
@@ -689,8 +653,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
                   if (cleaned[cleaned.length - 1] === 'separator') { cleaned.pop(); }
                   return cleaned;
                 }
-                """
-        ).formatted(this.fullContextMenuMethodName);
+                """).formatted(this.fullContextMenuMethodName);
         addAttribute("[getContextMenuItems]", this.fullContextMenuMethodName);
         return (J) this;
     }
@@ -698,21 +661,17 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
     /**
      * Bind suppressAggFuncInHeader as an Angular attribute on the ag-grid-angular tag and mirror to options.
      * Example rendered attribute: [suppressAggFuncInHeader]="true|false"
-    /**
+     * /**
      * @param value true to suppress agg func names in headers; false to show; null removes the binding attribute
      * @return this
      */
-    public J bindSuppressAggFuncInHeader(Boolean value)
-    {
+    public J bindSuppressAggFuncInHeader(Boolean value) {
         ((AgGridEnterpriseOptions<?>) getOptions()).configureRowGrouping().setSuppressAggFuncInHeader(value);
         this.suppressAggFuncInHeaderTs = value;
         String attrKey = "[suppressAggFuncInHeader]";
-        if (value == null)
-        {
+        if (value == null) {
             removeAttribute(attrKey);
-        }
-        else
-        {
+        } else {
             // Bind as a literal true/false per requirement
             addAttribute(attrKey, value ? "true" : "false");
         }
@@ -729,8 +688,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param chartIds identifiers of charts to link to this grid
      * @return this grid instance for fluent chaining
      */
-    public J linkCharts(String... chartIds)
-    {
+    public J linkCharts(String... chartIds) {
         String gridId = getGridId();
         ChartRegistry.getInstance().linkChartsToGrid(gridId, List.of(chartIds));
         return (J) this;
@@ -743,8 +701,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      * @param config chart configuration
      * @return this grid instance for fluent chaining
      */
-    public J registerAndLinkChart(ChartConfiguration config)
-    {
+    public J registerAndLinkChart(ChartConfiguration config) {
         String gridId = getGridId();
         config.setLinkedGridId(gridId);
         ChartRegistry.getInstance().registerChart(config.getChartId(), config);
@@ -761,15 +718,12 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return this grid instance for fluent chaining
      */
-    public J enableChartCrossFiltering()
-    {
+    public J enableChartCrossFiltering() {
         String gridId = getGridId();
         List<String> linkedCharts = ChartRegistry.getInstance().getLinkedCharts(gridId);
-        for (String chartId : linkedCharts)
-        {
+        for (String chartId : linkedCharts) {
             ChartConfiguration config = ChartRegistry.getInstance().getChart(chartId);
-            if (config != null)
-            {
+            if (config != null) {
                 config.setEnableCrossFiltering(true);
             }
         }
@@ -783,15 +737,12 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return this grid instance for fluent chaining
      */
-    public J enableChartSelectionSync()
-    {
+    public J enableChartSelectionSync() {
         String gridId = getGridId();
         List<String> linkedCharts = ChartRegistry.getInstance().getLinkedCharts(gridId);
-        for (String chartId : linkedCharts)
-        {
+        for (String chartId : linkedCharts) {
             ChartConfiguration config = ChartRegistry.getInstance().getChart(chartId);
-            if (config != null)
-            {
+            if (config != null) {
                 config.setEnableSelectionSync(true);
             }
         }
@@ -805,8 +756,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return global ChartRegistry instance
      */
-    public static ChartRegistry getChartRegistry()
-    {
+    public static ChartRegistry getChartRegistry() {
         return ChartRegistry.getInstance();
     }
 
@@ -816,8 +766,7 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
      *
      * @return grid identifier
      */
-    private String getGridId()
-    {
+    private String getGridId() {
         // Try to use component ID if set, otherwise generate from class name + hash
         String id = (String) getAttribute("id");
         return id != null && !id.isEmpty() ? id : "aggrid-" + System.identityHashCode(this);

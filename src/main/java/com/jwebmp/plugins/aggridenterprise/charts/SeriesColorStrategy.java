@@ -4,8 +4,7 @@ package com.jwebmp.plugins.aggridenterprise.charts;
  * Strategy for applying dynamic colors to chart series based on values.
  * Allows conditional coloring without needing stacked bars workaround.
  */
-public enum SeriesColorStrategy
-{
+public enum SeriesColorStrategy {
     /**
      * Single solid color per series (default)
      */
@@ -33,19 +32,16 @@ public enum SeriesColorStrategy
 
     private final String strategyName;
 
-    SeriesColorStrategy(String strategyName)
-    {
+    SeriesColorStrategy(String strategyName) {
         this.strategyName = strategyName;
     }
 
-    public String getStrategyName()
-    {
+    public String getStrategyName() {
         return strategyName;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return strategyName;
     }
 }

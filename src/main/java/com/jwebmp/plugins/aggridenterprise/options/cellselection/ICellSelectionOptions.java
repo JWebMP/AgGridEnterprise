@@ -7,7 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 /**
  * CRTP contract for Enterprise Cell Selection configuration.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public interface ICellSelectionOptions<J extends ICellSelectionOptions<J>> {
 
@@ -16,6 +19,7 @@ public interface ICellSelectionOptions<J extends ICellSelectionOptions<J>> {
      */
     @JsonProperty("suppressMultiRanges")
     Boolean getSuppressMultiRanges();
+
     J setSuppressMultiRanges(Boolean suppressMultiRanges);
 
     /**
@@ -23,6 +27,7 @@ public interface ICellSelectionOptions<J extends ICellSelectionOptions<J>> {
      */
     @JsonProperty("enableHeaderHighlight")
     Boolean getEnableHeaderHighlight();
+
     J setEnableHeaderHighlight(Boolean enableHeaderHighlight);
 
     /**
@@ -30,5 +35,6 @@ public interface ICellSelectionOptions<J extends ICellSelectionOptions<J>> {
      */
     @JsonProperty("handle")
     ISelectionHandleOptions<?> getHandle();
+
     J setHandle(ISelectionHandleOptions<?> handle);
 }

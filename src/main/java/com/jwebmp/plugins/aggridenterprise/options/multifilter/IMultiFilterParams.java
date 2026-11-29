@@ -11,7 +11,10 @@ import java.util.List;
 /**
  * CRTP interface describing Multi Filter parameters.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public interface IMultiFilterParams<J extends IMultiFilterParams<J>> extends IFilterParams<J> {
 
@@ -20,6 +23,7 @@ public interface IMultiFilterParams<J extends IMultiFilterParams<J>> extends IFi
      */
     @JsonProperty("filters")
     List<IMultiFilterDef<?>> getFilters();
+
     J setFilters(List<IMultiFilterDef<?>> filters);
 
     /**
@@ -27,6 +31,7 @@ public interface IMultiFilterParams<J extends IMultiFilterParams<J>> extends IFi
      */
     @JsonProperty("readOnly")
     Boolean getReadOnly();
+
     J setReadOnly(Boolean readOnly);
 
     /**
@@ -34,6 +39,7 @@ public interface IMultiFilterParams<J extends IMultiFilterParams<J>> extends IFi
      */
     @JsonProperty("buttons")
     List<SetFilterButton> getButtons();
+
     J setButtons(List<SetFilterButton> buttons);
 
     /**
@@ -41,5 +47,6 @@ public interface IMultiFilterParams<J extends IMultiFilterParams<J>> extends IFi
      */
     @JsonProperty("closeOnApply")
     Boolean getCloseOnApply();
+
     J setCloseOnApply(Boolean closeOnApply);
 }

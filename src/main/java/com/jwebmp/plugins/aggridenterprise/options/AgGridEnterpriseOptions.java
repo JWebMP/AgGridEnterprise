@@ -20,12 +20,13 @@ import org.jspecify.annotations.Nullable;
 /**
  * Enterprise-only options layered on top of community AgGridOptions
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> extends AgGridOptions<J>
-{
-    public AgGridEnterpriseOptions()
-    {
+public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> extends AgGridOptions<J> {
+    public AgGridEnterpriseOptions() {
         setServerSideRowModel(new ServerSideRowModelOptions<>());
         setAdvancedFilter(new AdvancedFilteringOptions<>());
         setRowPivoting(new PivotingOptions<>());
@@ -33,34 +34,30 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
     }
 
     @Override
-    public J setServerSideRowModel(com.jwebmp.plugins.aggrid.options.ServerSideRowModelOptions<?> serverSideRowModel)
-    {
+    public J setServerSideRowModel(com.jwebmp.plugins.aggrid.options.ServerSideRowModelOptions<?> serverSideRowModel) {
         return super.setServerSideRowModel(asEnterpriseModule(serverSideRowModel, new ServerSideRowModelOptions<>()));
     }
 
     @Override
-    public J setAdvancedFilter(com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<?> advancedFilter)
-    {
+    public J setAdvancedFilter(com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<?> advancedFilter) {
         return super.setAdvancedFilter(asEnterpriseModule(advancedFilter, new AdvancedFilteringOptions<>()));
     }
 
     @Override
-    public J setRowGrouping(com.jwebmp.plugins.aggrid.options.RowGroupingOptions<?> rowGrouping)
-    {
-        return super.setRowGrouping(asEnterpriseModule(rowGrouping, new com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<>()));
+    public J setRowGrouping(com.jwebmp.plugins.aggrid.options.RowGroupingOptions<?> rowGrouping) {
+        return super.setRowGrouping(asEnterpriseModule(
+                rowGrouping, new com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<>()));
     }
 
     @Override
-    public J setRowPivoting(com.jwebmp.plugins.aggrid.options.RowPivotingOptions<?> rowPivoting)
-    {
+    public J setRowPivoting(com.jwebmp.plugins.aggrid.options.RowPivotingOptions<?> rowPivoting) {
         return super.setRowPivoting(asEnterpriseModule(rowPivoting, new PivotingOptions<>()));
     }
 
     /**
      * Reinstalls enterprise module subclasses after external mappers copy inherited commercial modules.
      */
-    public AgGridEnterpriseOptions<J> normalizeEnterpriseModules()
-    {
+    public AgGridEnterpriseOptions<J> normalizeEnterpriseModules() {
         setServerSideRowModel(getServerSideRowModel());
         setAdvancedFilter(getAdvancedFilter());
         setRowGrouping(getRowGrouping());
@@ -69,35 +66,27 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
     }
 
     @SuppressWarnings("unchecked")
-    private <T> T asEnterpriseModule(Object source, T target)
-    {
-        if (source == null || target.getClass().isInstance(source))
-        {
+    private <T> T asEnterpriseModule(Object source, T target) {
+        if (source == null || target.getClass().isInstance(source)) {
             return (T) source;
         }
         copyInheritedFields(source, target);
         return target;
     }
 
-    private void copyInheritedFields(Object source, Object target)
-    {
+    private void copyInheritedFields(Object source, Object target) {
         Class<?> type = source.getClass();
-        while (type != null && type != Object.class)
-        {
-            for (java.lang.reflect.Field field : type.getDeclaredFields())
-            {
+        while (type != null && type != Object.class) {
+            for (java.lang.reflect.Field field : type.getDeclaredFields()) {
                 int modifiers = field.getModifiers();
-                if (java.lang.reflect.Modifier.isStatic(modifiers) || java.lang.reflect.Modifier.isTransient(modifiers))
-                {
+                if (java.lang.reflect.Modifier.isStatic(modifiers)
+                        || java.lang.reflect.Modifier.isTransient(modifiers)) {
                     continue;
                 }
-                try
-                {
+                try {
                     field.setAccessible(true);
                     field.set(target, field.get(source));
-                }
-                catch (RuntimeException | IllegalAccessException ignored)
-                {
+                } catch (RuntimeException | IllegalAccessException ignored) {
                     // The target may not inherit every source field; only shared module fields are copied.
                 }
             }
@@ -106,80 +95,61 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         copySharedAccessors(source, target);
     }
 
-    private void copySharedAccessors(Object source, Object target)
-    {
-        for (java.lang.reflect.Method getter : source.getClass().getMethods())
-        {
-            if (getter.getParameterCount() != 0 || getter.getDeclaringClass() == Object.class)
-            {
+    private void copySharedAccessors(Object source, Object target) {
+        for (java.lang.reflect.Method getter : source.getClass().getMethods()) {
+            if (getter.getParameterCount() != 0 || getter.getDeclaringClass() == Object.class) {
                 continue;
             }
             String name = getter.getName();
-            if (!name.startsWith("get") || name.equals("getClass") || name.equals("getParent"))
-            {
+            if (!name.startsWith("get") || name.equals("getClass") || name.equals("getParent")) {
                 continue;
             }
-            try
-            {
+            try {
                 Object value = getter.invoke(source);
-                if (value == null)
-                {
+                if (value == null) {
                     continue;
                 }
                 String setterName = "set" + name.substring(3);
-                for (java.lang.reflect.Method setter : target.getClass().getMethods())
-                {
-                    if (!setter.getName().equals(setterName) || setter.getParameterCount() != 1)
-                    {
+                for (java.lang.reflect.Method setter : target.getClass().getMethods()) {
+                    if (!setter.getName().equals(setterName) || setter.getParameterCount() != 1) {
                         continue;
                     }
                     Class<?> parameterType = setter.getParameterTypes()[0];
-                    if (parameterType.isPrimitive() || parameterType.isAssignableFrom(value.getClass()))
-                    {
+                    if (parameterType.isPrimitive() || parameterType.isAssignableFrom(value.getClass())) {
                         setter.invoke(target, value);
                         break;
                     }
                 }
-            }
-            catch (ReflectiveOperationException | RuntimeException ignored)
-            {
+            } catch (ReflectiveOperationException | RuntimeException ignored) {
                 // Best effort copy for shared commercial options.
             }
         }
     }
 
     @Override
-    public AgGridEnterpriseColumnDef<?> getDefaultColDef()
-    {
+    public AgGridEnterpriseColumnDef<?> getDefaultColDef() {
         // Retrieve base definition (may be community or enterprise). If none, return null for parity
         // with community behavior and to avoid introducing side-effects.
         AgGridColumnDef<?> base = super.getDefaultColDef();
-        if (base == null)
-        {
-										super.setDefaultColDef(new AgGridEnterpriseColumnDef<>());
-										base = super.getDefaultColDef();
+        if (base == null) {
+            super.setDefaultColDef(new AgGridEnterpriseColumnDef<>());
+            base = super.getDefaultColDef();
         }
 
         AgGridEnterpriseColumnDef<?> ent;
-        if (base instanceof AgGridEnterpriseColumnDef<?> enterprise)
-        {
+        if (base instanceof AgGridEnterpriseColumnDef<?> enterprise) {
             ent = enterprise;
-        }
-        else
-        {
+        } else {
             // Convert community defaultColDef into an enterprise one using MapStruct mapper
             ent = AgGridColDefEnterpriseMapper.INSTANCE.toEnterpriseColDef(base);
         }
 
         // Defensive copy: return a new instance so callers cannot mutate internal state
-        try
-        {
+        try {
             tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
             byte[] json = mapper.writeValueAsBytes(ent);
             return mapper.readValue(json, AgGridEnterpriseColumnDef.class);
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             return new AgGridEnterpriseColumnDef<>();
         }
     }
@@ -225,8 +195,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return ChartsOptions module for fluent chaining
      */
-    public ChartsOptions<?> configureCharts()
-    {
+    public ChartsOptions<?> configureCharts() {
         return charts;
     }
 
@@ -235,14 +204,12 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return ServerSideRowModelOptions module for fluent chaining
      */
-    public ServerSideRowModelOptions<?> serverSideRowModelOptions()
-    {
+    public ServerSideRowModelOptions<?> serverSideRowModelOptions() {
         return (ServerSideRowModelOptions<?>) getServerSideRowModel();
     }
 
     @Override
-    public com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<?> configureRowGrouping()
-    {
+    public com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<?> configureRowGrouping() {
         return (com.jwebmp.plugins.aggridenterprise.options.modules.RowGroupingOptions<?>) getRowGrouping();
     }
 
@@ -251,8 +218,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return AggregationOptions module for fluent chaining
      */
-    public AggregationOptions<?> configureAggregation()
-    {
+    public AggregationOptions<?> configureAggregation() {
         return aggregation;
     }
 
@@ -261,8 +227,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return PivotingOptions module for fluent chaining
      */
-    public PivotingOptions<?> configurePivoting()
-    {
+    public PivotingOptions<?> configurePivoting() {
         return (PivotingOptions<?>) getRowPivoting();
     }
 
@@ -271,8 +236,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return AdvancedFilteringOptions module for fluent chaining
      */
-    public AdvancedFilteringOptions<?> configureAdvancedFiltering()
-    {
+    public AdvancedFilteringOptions<?> configureAdvancedFiltering() {
         return (AdvancedFilteringOptions<?>) getAdvancedFilter();
     }
 
@@ -281,8 +245,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return SideBarAndStatusBarOptions module for fluent chaining
      */
-    public SideBarAndStatusBarOptions<?> configureSideBarAndStatusBar()
-    {
+    public SideBarAndStatusBarOptions<?> configureSideBarAndStatusBar() {
         return sideBarAndStatusBar;
     }
 
@@ -291,8 +254,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      *
      * @return RangeSelectionOptions module for fluent chaining
      */
-    public RangeSelectionOptions<?> configureRangeSelection()
-    {
+    public RangeSelectionOptions<?> configureRangeSelection() {
         return rangeSelection;
     }
 
@@ -307,8 +269,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
      * Mirrors AG Grid structure allowing panel ordering and default panel selection.
      */
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    public static class ChartToolPanelsDef
-    {
+    public static class ChartToolPanelsDef {
         @JsonProperty("panels")
         private java.util.List<String> panels;
 
@@ -323,32 +284,34 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
 
         @JsonProperty("formatPanel")
         private FormatPanel formatPanel;
-        
-        public java.util.List<String> getPanels()
-        {
+
+        public java.util.List<String> getPanels() {
             return panels;
         }
 
-        public SettingsPanel getSettingsPanel() {return settingsPanel;}
+        public SettingsPanel getSettingsPanel() {
+            return settingsPanel;
+        }
 
-        public ChartToolPanelsDef setSettingsPanel(SettingsPanel settingsPanel)
-        {
+        public ChartToolPanelsDef setSettingsPanel(SettingsPanel settingsPanel) {
             this.settingsPanel = settingsPanel;
             return this;
         }
 
-        public DataPanel getDataPanel() {return dataPanel;}
+        public DataPanel getDataPanel() {
+            return dataPanel;
+        }
 
-        public ChartToolPanelsDef setDataPanel(DataPanel dataPanel)
-        {
+        public ChartToolPanelsDef setDataPanel(DataPanel dataPanel) {
             this.dataPanel = dataPanel;
             return this;
         }
 
-        public FormatPanel getFormatPanel() {return formatPanel;}
+        public FormatPanel getFormatPanel() {
+            return formatPanel;
+        }
 
-        public ChartToolPanelsDef setFormatPanel(FormatPanel formatPanel)
-        {
+        public ChartToolPanelsDef setFormatPanel(FormatPanel formatPanel) {
             this.formatPanel = formatPanel;
             return this;
         }
@@ -356,19 +319,13 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         /**
          * Backward-compatible: accept a list of ToolPanel objects but store only their id strings for serialization.
          */
-        public ChartToolPanelsDef setPanels(java.util.List<ToolPanel> panels)
-        {
-            if (panels == null)
-            {
+        public ChartToolPanelsDef setPanels(java.util.List<ToolPanel> panels) {
+            if (panels == null) {
                 this.panels = null;
-            }
-            else
-            {
+            } else {
                 java.util.ArrayList<String> ids = new java.util.ArrayList<>(panels.size());
-                for (ToolPanel p : panels)
-                {
-                    if (p != null && p.getId() != null)
-                    {
+                for (ToolPanel p : panels) {
+                    if (p != null && p.getId() != null) {
                         ids.add(p.getId());
                     }
                 }
@@ -380,8 +337,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         /**
          * Preferred: set panels by their string ids directly, e.g., ['settings','data','format'].
          */
-        public ChartToolPanelsDef setPanelsByIds(java.util.List<String> ids)
-        {
+        public ChartToolPanelsDef setPanelsByIds(java.util.List<String> ids) {
             this.panels = ids;
             return this;
         }
@@ -389,19 +345,13 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         /**
          * Convenience: set panels by enum ids.
          */
-        public ChartToolPanelsDef setPanelsByEnumIds(java.util.List<ToolPanelId> panelIds)
-        {
-            if (panelIds == null)
-            {
+        public ChartToolPanelsDef setPanelsByEnumIds(java.util.List<ToolPanelId> panelIds) {
+            if (panelIds == null) {
                 this.panels = null;
-            }
-            else
-            {
+            } else {
                 java.util.ArrayList<String> ids = new java.util.ArrayList<>(panelIds.size());
-                for (ToolPanelId id : panelIds)
-                {
-                    if (id != null)
-                    {
+                for (ToolPanelId id : panelIds) {
+                    if (id != null) {
                         ids.add(id.getJson());
                     }
                 }
@@ -410,19 +360,16 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
             return this;
         }
 
-        public String getDefaultToolPanel()
-        {
+        public String getDefaultToolPanel() {
             return defaultToolPanel;
         }
 
-        public ChartToolPanelsDef setDefaultToolPanel(ToolPanelId id)
-        {
+        public ChartToolPanelsDef setDefaultToolPanel(ToolPanelId id) {
             this.defaultToolPanel = id == null ? null : id.getJson();
             return this;
         }
 
-        public ChartToolPanelsDef setDefaultToolPanel(String id)
-        {
+        public ChartToolPanelsDef setDefaultToolPanel(String id) {
             this.defaultToolPanel = id;
             return this;
         }
@@ -431,8 +378,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
          * Definition of a single tool panel. You can provide custom labels/icons if desired.
          */
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        public static class ToolPanel
-        {
+        public static class ToolPanel {
             @JsonProperty("id")
             private String id;
 
@@ -445,40 +391,43 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
             @JsonProperty("icon")
             private String icon;
 
-            public String getId() {return id;}
+            public String getId() {
+                return id;
+            }
 
-            public ToolPanel setId(ToolPanelId id)
-            {
+            public ToolPanel setId(ToolPanelId id) {
                 this.id = id == null ? null : id.getJson();
                 return this;
             }
 
-            public ToolPanel setId(String id)
-            {
+            public ToolPanel setId(String id) {
                 this.id = id;
                 return this;
             }
 
-            public String getLabelDefault() {return labelDefault;}
+            public String getLabelDefault() {
+                return labelDefault;
+            }
 
-            public ToolPanel setLabelDefault(String labelDefault)
-            {
+            public ToolPanel setLabelDefault(String labelDefault) {
                 this.labelDefault = labelDefault;
                 return this;
             }
 
-            public String getLabelKey() {return labelKey;}
+            public String getLabelKey() {
+                return labelKey;
+            }
 
-            public ToolPanel setLabelKey(String labelKey)
-            {
+            public ToolPanel setLabelKey(String labelKey) {
                 this.labelKey = labelKey;
                 return this;
             }
 
-            public String getIcon() {return icon;}
+            public String getIcon() {
+                return icon;
+            }
 
-            public ToolPanel setIcon(String icon)
-            {
+            public ToolPanel setIcon(String icon) {
                 this.icon = icon;
                 return this;
             }
@@ -486,180 +435,204 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
 
         // ===== Nested panel configurations =====
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        public static class SettingsPanel
-        {
+        public static class SettingsPanel {
             @JsonProperty("chartGroupsDef")
             private ChartGroupsDef chartGroupsDef;
 
-            public ChartGroupsDef getChartGroupsDef() {return chartGroupsDef;}
+            public ChartGroupsDef getChartGroupsDef() {
+                return chartGroupsDef;
+            }
 
-            public SettingsPanel setChartGroupsDef(ChartGroupsDef def)
-            {
+            public SettingsPanel setChartGroupsDef(ChartGroupsDef def) {
                 this.chartGroupsDef = def;
                 return this;
             }
         }
 
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        public static class ChartGroupsDef
-        {
+        public static class ChartGroupsDef {
             // Use string lists to keep flexible and aligned with AG Grid string keys
             @JsonProperty("columnGroup")
             private java.util.List<String> columnGroup;
+
             @JsonProperty("barGroup")
             private java.util.List<String> barGroup;
+
             @JsonProperty("pieGroup")
             private java.util.List<String> pieGroup;
+
             @JsonProperty("lineGroup")
             private java.util.List<String> lineGroup;
+
             @JsonProperty("areaGroup")
             private java.util.List<String> areaGroup;
+
             @JsonProperty("scatterGroup")
             private java.util.List<String> scatterGroup;
+
             @JsonProperty("combinationGroup")
             private java.util.List<String> combinationGroup;
+
             @JsonProperty("polarGroup")
             private java.util.List<String> polarGroup;
+
             @JsonProperty("statisticalGroup")
             private java.util.List<String> statisticalGroup;
+
             @JsonProperty("hierarchicalGroup")
             private java.util.List<String> hierarchicalGroup;
+
             @JsonProperty("specializedGroup")
             private java.util.List<String> specializedGroup;
+
             @JsonProperty("funnelGroup")
             private java.util.List<String> funnelGroup;
 
-            public java.util.List<String> getColumnGroup() {return columnGroup;}
+            public java.util.List<String> getColumnGroup() {
+                return columnGroup;
+            }
 
-            public ChartGroupsDef setColumnGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setColumnGroup(java.util.List<String> v) {
                 this.columnGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getBarGroup() {return barGroup;}
+            public java.util.List<String> getBarGroup() {
+                return barGroup;
+            }
 
-            public ChartGroupsDef setBarGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setBarGroup(java.util.List<String> v) {
                 this.barGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getPieGroup() {return pieGroup;}
+            public java.util.List<String> getPieGroup() {
+                return pieGroup;
+            }
 
-            public ChartGroupsDef setPieGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setPieGroup(java.util.List<String> v) {
                 this.pieGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getLineGroup() {return lineGroup;}
+            public java.util.List<String> getLineGroup() {
+                return lineGroup;
+            }
 
-            public ChartGroupsDef setLineGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setLineGroup(java.util.List<String> v) {
                 this.lineGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getAreaGroup() {return areaGroup;}
+            public java.util.List<String> getAreaGroup() {
+                return areaGroup;
+            }
 
-            public ChartGroupsDef setAreaGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setAreaGroup(java.util.List<String> v) {
                 this.areaGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getScatterGroup() {return scatterGroup;}
+            public java.util.List<String> getScatterGroup() {
+                return scatterGroup;
+            }
 
-            public ChartGroupsDef setScatterGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setScatterGroup(java.util.List<String> v) {
                 this.scatterGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getCombinationGroup() {return combinationGroup;}
+            public java.util.List<String> getCombinationGroup() {
+                return combinationGroup;
+            }
 
-            public ChartGroupsDef setCombinationGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setCombinationGroup(java.util.List<String> v) {
                 this.combinationGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getPolarGroup() {return polarGroup;}
+            public java.util.List<String> getPolarGroup() {
+                return polarGroup;
+            }
 
-            public ChartGroupsDef setPolarGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setPolarGroup(java.util.List<String> v) {
                 this.polarGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getStatisticalGroup() {return statisticalGroup;}
+            public java.util.List<String> getStatisticalGroup() {
+                return statisticalGroup;
+            }
 
-            public ChartGroupsDef setStatisticalGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setStatisticalGroup(java.util.List<String> v) {
                 this.statisticalGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getHierarchicalGroup() {return hierarchicalGroup;}
+            public java.util.List<String> getHierarchicalGroup() {
+                return hierarchicalGroup;
+            }
 
-            public ChartGroupsDef setHierarchicalGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setHierarchicalGroup(java.util.List<String> v) {
                 this.hierarchicalGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getSpecializedGroup() {return specializedGroup;}
+            public java.util.List<String> getSpecializedGroup() {
+                return specializedGroup;
+            }
 
-            public ChartGroupsDef setSpecializedGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setSpecializedGroup(java.util.List<String> v) {
                 this.specializedGroup = v;
                 return this;
             }
 
-            public java.util.List<String> getFunnelGroup() {return funnelGroup;}
+            public java.util.List<String> getFunnelGroup() {
+                return funnelGroup;
+            }
 
-            public ChartGroupsDef setFunnelGroup(java.util.List<String> v)
-            {
+            public ChartGroupsDef setFunnelGroup(java.util.List<String> v) {
                 this.funnelGroup = v;
                 return this;
             }
         }
 
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        public static class DataPanel
-        {
+        public static class DataPanel {
             @JsonProperty("groups")
             private java.util.List<DataGroup> groups;
 
-            public java.util.List<DataGroup> getGroups() {return groups;}
+            public java.util.List<DataGroup> getGroups() {
+                return groups;
+            }
 
-            public DataPanel setGroups(java.util.List<DataGroup> groups)
-            {
+            public DataPanel setGroups(java.util.List<DataGroup> groups) {
                 this.groups = groups;
                 return this;
             }
 
             @JsonInclude(JsonInclude.Include.NON_NULL)
-            public static class DataGroup
-            {
+            public static class DataGroup {
                 @JsonProperty("type")
                 private String type;
+
                 @JsonProperty("isOpen")
                 private Boolean isOpen;
 
-                public String getType() {return type;}
+                public String getType() {
+                    return type;
+                }
 
-                public DataGroup setType(String type)
-                {
+                public DataGroup setType(String type) {
                     this.type = type;
                     return this;
                 }
 
-                public Boolean getIsOpen() {return isOpen;}
+                public Boolean getIsOpen() {
+                    return isOpen;
+                }
 
-                public DataGroup setIsOpen(Boolean isOpen)
-                {
+                public DataGroup setIsOpen(Boolean isOpen) {
                     this.isOpen = isOpen;
                     return this;
                 }
@@ -667,39 +640,41 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
         }
 
         @JsonInclude(JsonInclude.Include.NON_NULL)
-        public static class FormatPanel
-        {
+        public static class FormatPanel {
             @JsonProperty("groups")
             private java.util.List<FormatGroup> groups;
 
-            public java.util.List<FormatGroup> getGroups() {return groups;}
+            public java.util.List<FormatGroup> getGroups() {
+                return groups;
+            }
 
-            public FormatPanel setGroups(java.util.List<FormatGroup> groups)
-            {
+            public FormatPanel setGroups(java.util.List<FormatGroup> groups) {
                 this.groups = groups;
                 return this;
             }
 
             @JsonInclude(JsonInclude.Include.NON_NULL)
-            public static class FormatGroup
-            {
+            public static class FormatGroup {
                 @JsonProperty("type")
                 private String type;
+
                 @JsonProperty("isOpen")
                 private Boolean isOpen;
 
-                public String getType() {return type;}
+                public String getType() {
+                    return type;
+                }
 
-                public FormatGroup setType(String type)
-                {
+                public FormatGroup setType(String type) {
                     this.type = type;
                     return this;
                 }
 
-                public Boolean getIsOpen() {return isOpen;}
+                public Boolean getIsOpen() {
+                    return isOpen;
+                }
 
-                public FormatGroup setIsOpen(Boolean isOpen)
-                {
+                public FormatGroup setIsOpen(Boolean isOpen) {
                     this.isOpen = isOpen;
                     return this;
                 }
@@ -713,15 +688,15 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
     /**
      * Simple wrapper to serialize raw JavaScript using the existing JavascriptFunction infrastructure.
      */
-    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction>
-    {
+    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction> {
         private final String raw;
 
-        RawJsFunction(String raw) {this.raw = raw;}
+        RawJsFunction(String raw) {
+            this.raw = raw;
+        }
 
         @Override
-        public String renderFunction()
-        {
+        public String renderFunction() {
             return raw == null ? "null" : raw;
         }
     }

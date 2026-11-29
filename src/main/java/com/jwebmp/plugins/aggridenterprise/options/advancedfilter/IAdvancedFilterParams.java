@@ -7,5 +7,4 @@ package com.jwebmp.plugins.aggridenterprise.options.advancedfilter;
  * AgGridEnterpriseOptions#setAdvancedFilterParams while allowing users to pass
  * any custom POJO that will serialize to the expected structure.
  */
-public interface IAdvancedFilterParams {
-}
+public interface IAdvancedFilterParams {}

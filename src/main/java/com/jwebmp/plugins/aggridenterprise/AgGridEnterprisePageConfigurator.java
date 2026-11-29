@@ -12,7 +12,8 @@ import lombok.Setter;
 @PluginInformation(
         pluginName = "AG Grid Enterprise",
         pluginUniqueName = "ag-grid-enterprise",
-        pluginDescription = "AG Grid Enterprise extension for JWebMP providing integrated charts, row grouping, server-side row model and more.",
+        pluginDescription =
+                "AG Grid Enterprise extension for JWebMP providing integrated charts, row grouping, server-side row model and more.",
         pluginVersion = "35.0.0",
         pluginCategories = "grid, table, data, ui, web ui, enterprise",
         pluginSubtitle = "Enterprise features for AG Grid",
@@ -27,24 +28,19 @@ import lombok.Setter;
         pluginArtifactId = "aggrid-enterprise",
         pluginModuleName = "com.jwebmp.plugins.aggridenterprise",
         pluginLastUpdatedDate = "2025-09-23",
-        pluginStatus = PluginStatus.Released
-)
-
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "ag-grid-enterprise", version = "^35.0.0")
 @TsDependency(value = "ag-charts-enterprise", version = "^13.0.0")
 @NgBootImportReference(value = "AllEnterpriseModule", reference = "ag-grid-enterprise")
 @NgBootImportReference(value = "ModuleRegistry", reference = "ag-grid-community")
 @NgBootImportReference(value = "LicenseManager", reference = "ag-grid-enterprise")
-
-public class AgGridEnterprisePageConfigurator implements IPageConfigurator<AgGridEnterprisePageConfigurator>
-{
+public class AgGridEnterprisePageConfigurator implements IPageConfigurator<AgGridEnterprisePageConfigurator> {
     @Getter
     @Setter
     private static String AG_GRID_LICENSE_KEY = "";
 
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         // Angular handles resource loading via dependencies
         return page;
     }
@@ -54,34 +50,26 @@ public class AgGridEnterprisePageConfigurator implements IPageConfigurator<AgGri
      * so the boot constructor can apply it via LicenseManager.
      */
     @Override
-    public IPage<?> configureAngular(IPage<?> page)
-    {
-        try
-        {
+    public IPage<?> configureAngular(IPage<?> page) {
+        try {
             String key = AG_GRID_LICENSE_KEY;
-            if (key == null || key.isBlank())
-            {
+            if (key == null || key.isBlank()) {
                 key = System.getProperty("ag.grid.license", System.getenv("AG_GRID_LICENSE"));
             }
-            if (key != null && !key.isBlank())
-            {
+            if (key != null && !key.isBlank()) {
                 com.jwebmp.core.base.html.Script<?, ?> script = new com.jwebmp.core.base.html.Script<>()
-                        .setText("window.AG_GRID_LICENSE_KEY = '" + key.replace("\\", "\\\\")
-                                                                       .replace("'", "\\'") + "';");
-                page.getHead()
-                    .add(script);
+                        .setText("window.AG_GRID_LICENSE_KEY = '"
+                                + key.replace("\\", "\\\\").replace("'", "\\'") + "';");
+                page.getHead().add(script);
             }
-        }
-        catch (Throwable ignored)
-        {
+        } catch (Throwable ignored) {
             // Do not fail Angular compilation due to license injection errors
         }
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }

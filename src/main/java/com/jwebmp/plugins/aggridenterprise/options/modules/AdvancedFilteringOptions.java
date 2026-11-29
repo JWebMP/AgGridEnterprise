@@ -12,11 +12,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
-        extends com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<J>
-{
+        extends com.jwebmp.plugins.aggrid.options.AdvancedFilterOptions<J> {
     @JsonIgnore
     private transient J parent;
 
@@ -41,12 +43,9 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public AdvancedFilteringOptions()
-    {
-    }
+    public AdvancedFilteringOptions() {}
 
-    public AdvancedFilteringOptions(J parent)
-    {
+    public AdvancedFilteringOptions(J parent) {
         this.parent = parent;
     }
 
@@ -55,55 +54,46 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public AdvancedFilteringOptions<J> setParent(J parent)
-    {
+    public AdvancedFilteringOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getIncludeHiddenColumnsInAdvancedFilter()
-    {
+    public Boolean getIncludeHiddenColumnsInAdvancedFilter() {
         return includeHiddenColumnsInAdvancedFilter;
     }
 
-    public AdvancedFilteringOptions<J> setIncludeHiddenColumnsInAdvancedFilter(Boolean includeHiddenColumnsInAdvancedFilter)
-    {
+    public AdvancedFilteringOptions<J> setIncludeHiddenColumnsInAdvancedFilter(
+            Boolean includeHiddenColumnsInAdvancedFilter) {
         this.includeHiddenColumnsInAdvancedFilter = includeHiddenColumnsInAdvancedFilter;
         return this;
     }
 
-    public Object getAdvancedFilterParent()
-    {
+    public Object getAdvancedFilterParent() {
         return advancedFilterParent;
     }
 
-    public AdvancedFilteringOptions<J> setAdvancedFilterParent(Object advancedFilterParent)
-    {
+    public AdvancedFilteringOptions<J> setAdvancedFilterParent(Object advancedFilterParent) {
         this.advancedFilterParent = advancedFilterParent;
         return this;
     }
 
-    public Object getAdvancedFilterParams()
-    {
+    public Object getAdvancedFilterParams() {
         return advancedFilterParams;
     }
 
-    public AdvancedFilteringOptions<J> setAdvancedFilterParams(Object advancedFilterParams)
-    {
+    public AdvancedFilteringOptions<J> setAdvancedFilterParams(Object advancedFilterParams) {
         this.advancedFilterParams = advancedFilterParams;
         return this;
     }
-
 }

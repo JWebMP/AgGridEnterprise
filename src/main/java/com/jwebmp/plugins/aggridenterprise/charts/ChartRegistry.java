@@ -14,8 +14,7 @@ import java.util.concurrent.ConcurrentHashMap;
  *
  * Thread-safe for concurrent access from multiple components.
  */
-public class ChartRegistry
-{
+public class ChartRegistry {
     private static final ChartRegistry INSTANCE = new ChartRegistry();
 
     private final Map<String, ChartConfiguration> charts = new ConcurrentHashMap<>();
@@ -28,8 +27,7 @@ public class ChartRegistry
      *
      * @return global ChartRegistry
      */
-    public static ChartRegistry getInstance()
-    {
+    public static ChartRegistry getInstance() {
         return INSTANCE;
     }
 
@@ -40,8 +38,7 @@ public class ChartRegistry
      * @param chartId unique identifier for the chart
      * @param config chart configuration (type, data source, etc.)
      */
-    public void registerChart(String chartId, ChartConfiguration config)
-    {
+    public void registerChart(String chartId, ChartConfiguration config) {
         charts.put(chartId, config);
         notifyListeners(listener -> listener.onChartRegistered(chartId, config));
     }
@@ -51,11 +48,9 @@ public class ChartRegistry
      *
      * @param chartId chart identifier to remove
      */
-    public void unregisterChart(String chartId)
-    {
+    public void unregisterChart(String chartId) {
         ChartConfiguration removed = charts.remove(chartId);
-        if (removed != null)
-        {
+        if (removed != null) {
             notifyListeners(listener -> listener.onChartUnregistered(chartId));
         }
     }
@@ -66,8 +61,7 @@ public class ChartRegistry
      * @param chartId chart identifier
      * @return ChartConfiguration or null if not found
      */
-    public ChartConfiguration getChart(String chartId)
-    {
+    public ChartConfiguration getChart(String chartId) {
         return charts.get(chartId);
     }
 
@@ -76,8 +70,7 @@ public class ChartRegistry
      *
      * @return collection of all registered configurations
      */
-    public Collection<ChartConfiguration> getAllCharts()
-    {
+    public Collection<ChartConfiguration> getAllCharts() {
         return new ArrayList<>(charts.values());
     }
 
@@ -88,8 +81,7 @@ public class ChartRegistry
      * @param bridgeId unique identifier for the bridge
      * @param bridge data bridge implementation
      */
-    public void registerDataBridge(String bridgeId, IChartDataBridge<?> bridge)
-    {
+    public void registerDataBridge(String bridgeId, IChartDataBridge<?> bridge) {
         bridges.put(bridgeId, bridge);
         notifyListeners(listener -> listener.onBridgeRegistered(bridgeId));
     }
@@ -100,8 +92,7 @@ public class ChartRegistry
      * @param bridgeId bridge identifier
      * @return IChartDataBridge or null if not found
      */
-    public IChartDataBridge<?> getDataBridge(String bridgeId)
-    {
+    public IChartDataBridge<?> getDataBridge(String bridgeId) {
         return bridges.get(bridgeId);
     }
 
@@ -112,8 +103,7 @@ public class ChartRegistry
      * @param gridId identifier of the grid
      * @param chartIds identifiers of charts to link to this grid
      */
-    public void linkChartsToGrid(String gridId, List<String> chartIds)
-    {
+    public void linkChartsToGrid(String gridId, List<String> chartIds) {
         gridChartMappings.put(gridId, new ArrayList<>(chartIds));
         notifyListeners(listener -> listener.onChartsLinkedToGrid(gridId, chartIds));
     }
@@ -124,8 +114,7 @@ public class ChartRegistry
      * @param gridId grid identifier
      * @return list of chart IDs linked to this grid
      */
-    public List<String> getLinkedCharts(String gridId)
-    {
+    public List<String> getLinkedCharts(String gridId) {
         return new ArrayList<>(gridChartMappings.getOrDefault(gridId, new ArrayList<>()));
     }
 
@@ -134,8 +123,7 @@ public class ChartRegistry
      *
      * @param gridId grid identifier
      */
-    public void unlinkChartsFromGrid(String gridId)
-    {
+    public void unlinkChartsFromGrid(String gridId) {
         gridChartMappings.remove(gridId);
         notifyListeners(listener -> listener.onChartsUnlinkedFromGrid(gridId));
     }
@@ -145,8 +133,7 @@ public class ChartRegistry
      *
      * @param listener callback to invoke on events
      */
-    public void addListener(ChartRegistryListener listener)
-    {
+    public void addListener(ChartRegistryListener listener) {
         listeners.add(listener);
     }
 
@@ -155,8 +142,7 @@ public class ChartRegistry
      *
      * @param listener callback to remove
      */
-    public void removeListener(ChartRegistryListener listener)
-    {
+    public void removeListener(ChartRegistryListener listener) {
         listeners.remove(listener);
     }
 
@@ -164,16 +150,14 @@ public class ChartRegistry
      * Clear all registrations (charts, bridges, mappings).
      * Use with caution; typically only in test or cleanup scenarios.
      */
-    public void clear()
-    {
+    public void clear() {
         charts.clear();
         bridges.clear();
         gridChartMappings.clear();
         notifyListeners(ChartRegistryListener::onRegistryCleared);
     }
 
-    private void notifyListeners(java.util.function.Consumer<ChartRegistryListener> action)
-    {
+    private void notifyListeners(java.util.function.Consumer<ChartRegistryListener> action) {
         listeners.forEach(action);
     }
 
@@ -182,8 +166,7 @@ public class ChartRegistry
      * Implementations can react to chart registration/unregistration
      * and linking events to maintain UI or application state.
      */
-    public interface ChartRegistryListener
-    {
+    public interface ChartRegistryListener {
         /**
          * Called when a chart is registered.
          *

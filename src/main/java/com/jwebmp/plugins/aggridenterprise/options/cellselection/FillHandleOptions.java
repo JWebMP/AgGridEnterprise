@@ -9,7 +9,10 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
  * Configuration for the Fill Handle behaviour in Cell Selection.
  * Serializes to: { "mode":"fill", ... }
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public final class FillHandleOptions implements ISelectionHandleOptions<FillHandleOptions> {
 

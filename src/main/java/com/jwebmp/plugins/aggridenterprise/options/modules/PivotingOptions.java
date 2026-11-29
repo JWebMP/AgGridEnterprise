@@ -13,11 +13,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class PivotingOptions<J extends PivotingOptions<J>>
-        extends com.jwebmp.plugins.aggrid.options.RowPivotingOptions<J>
-{
+        extends com.jwebmp.plugins.aggrid.options.RowPivotingOptions<J> {
     @JsonIgnore
     private transient J parent;
 
@@ -35,12 +37,9 @@ public class PivotingOptions<J extends PivotingOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public PivotingOptions()
-    {
-    }
+    public PivotingOptions() {}
 
-    public PivotingOptions(J parent)
-    {
+    public PivotingOptions(J parent) {
         this.parent = parent;
     }
 
@@ -49,44 +48,36 @@ public class PivotingOptions<J extends PivotingOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public PivotingOptions<J> setParent(J parent)
-    {
+    public PivotingOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Object getOnPivotMaxColumnsExceeded()
-    {
+    public Object getOnPivotMaxColumnsExceeded() {
         return onPivotMaxColumnsExceeded;
     }
 
-    public PivotingOptions<J> setOnPivotMaxColumnsExceeded(Object onPivotMaxColumnsExceeded)
-    {
+    public PivotingOptions<J> setOnPivotMaxColumnsExceeded(Object onPivotMaxColumnsExceeded) {
         this.onPivotMaxColumnsExceeded = onPivotMaxColumnsExceeded;
         return this;
     }
 
-    public Boolean getFunctionsReadOnly()
-    {
+    public Boolean getFunctionsReadOnly() {
         return functionsReadOnly;
     }
 
-    public PivotingOptions<J> setFunctionsReadOnly(Boolean functionsReadOnly)
-    {
+    public PivotingOptions<J> setFunctionsReadOnly(Boolean functionsReadOnly) {
         this.functionsReadOnly = functionsReadOnly;
         return this;
     }
-
 }

@@ -18,11 +18,13 @@ import java.util.Objects;
  * <p>
  * Adds aggregation-specific properties and related Enterprise-only flags.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @SuppressWarnings("unchecked")
-public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> extends AgGridColumnDef<J>
-{
+public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> extends AgGridColumnDef<J> {
     /**
      * Same as aggFunc, except only applied when creating a new column. Not applied when updating colDefs.
      */
@@ -125,18 +127,15 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
     @JsonRawValue
     private String getGroupRowAgg;
 
-    public AgGridEnterpriseColumnDef()
-    {
+    public AgGridEnterpriseColumnDef() {
         super();
     }
 
-    public AgGridEnterpriseColumnDef(String field)
-    {
+    public AgGridEnterpriseColumnDef(String field) {
         super(field);
     }
 
-    public AgGridEnterpriseColumnDef(String field, String headerName)
-    {
+    public AgGridEnterpriseColumnDef(String field, String headerName) {
         super(field, headerName);
     }
 
@@ -145,8 +144,7 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
     /**
      * Built-in aggregation functions. Serialized to lowercase per AG Grid API.
      */
-    public enum AggFunc
-    {
+    public enum AggFunc {
         SUM("sum"),
         MIN("min"),
         MAX("max"),
@@ -157,63 +155,69 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
 
         private final String value;
 
-        AggFunc(String value)
-        {
+        AggFunc(String value) {
             this.value = value;
         }
 
         @Override
         @JsonSerialize(using = ToStringSerializer.class)
-        public String toString()
-        {
+        public String toString() {
             return value;
         }
     }
 
-    public enum GroupTotalRowPosition
-    {
+    public enum GroupTotalRowPosition {
         TOP("top"),
         BOTTOM("bottom");
         private final String value;
 
-        GroupTotalRowPosition(String v) {this.value = v;}
+        GroupTotalRowPosition(String v) {
+            this.value = v;
+        }
 
         @Override
-        public String toString() {return value;}
+        public String toString() {
+            return value;
+        }
     }
 
-    public enum GrandTotalRowPosition
-    {
+    public enum GrandTotalRowPosition {
         TOP("top"),
         BOTTOM("bottom"),
         PINNED_TOP("pinnedTop"),
         PINNED_BOTTOM("pinnedBottom");
         private final String value;
 
-        GrandTotalRowPosition(String v) {this.value = v;}
+        GrandTotalRowPosition(String v) {
+            this.value = v;
+        }
 
         @Override
-        public String toString() {return value;}
+        public String toString() {
+            return value;
+        }
     }
 
-    public enum StickyTotalRowSuppression
-    {
+    public enum StickyTotalRowSuppression {
         GRAND("grand"),
         GROUP("group");
         private final String value;
 
-        StickyTotalRowSuppression(String v) {this.value = v;}
+        StickyTotalRowSuppression(String v) {
+            this.value = v;
+        }
 
         @Override
-        public String toString() {return value;}
+        public String toString() {
+            return value;
+        }
     }
 
     /**
      * Built-in cell data types supported by AG Grid. Serialized to the lowercase string values
      * expected by the grid. See docs: cellDataType can also be a custom string, or false to disable.
      */
-    public enum CellDataType
-    {
+    public enum CellDataType {
         TEXT("text"),
         NUMBER("number"),
         BOOLEAN("boolean"),
@@ -224,94 +228,84 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
         ARRAY("array");
         private final String value;
 
-        CellDataType(String v) {this.value = v;}
+        CellDataType(String v) {
+            this.value = v;
+        }
 
         @Override
         @JsonSerialize(using = ToStringSerializer.class)
-        public String toString() {return value;}
+        public String toString() {
+            return value;
+        }
     }
 
     // ===== Getters / Setters (fluent) =====
 
     @Override
-    public Object getAggFunc()
-    {
+    public Object getAggFunc() {
         return super.getAggFunc();
     }
 
-    public @org.jspecify.annotations.NonNull J setAggFunc(AggFunc aggFunc)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFunc(AggFunc aggFunc) {
         super.setAggFunc(aggFunc == null ? null : aggFunc.toString());
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAggFunc(String aggFuncName)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFunc(String aggFuncName) {
         super.setAggFunc(aggFuncName);
         return (J) this;
     }
 
-    public Object getInitialAggFunc()
-    {
+    public Object getInitialAggFunc() {
         return initialAggFunc;
     }
 
-    public @org.jspecify.annotations.NonNull J setInitialAggFunc(AggFunc initial)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialAggFunc(AggFunc initial) {
         this.initialAggFunc = initial == null ? null : initial.toString();
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setInitialAggFunc(String initial)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialAggFunc(String initial) {
         this.initialAggFunc = initial;
         return (J) this;
     }
 
-    public Boolean getEnableValue()
-    {
+    public Boolean getEnableValue() {
         return enableValue;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnableValue(Boolean enableValue)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableValue(Boolean enableValue) {
         this.enableValue = enableValue;
         return (J) this;
     }
 
-    public Boolean getEnableRowGroup()
-    {
+    public Boolean getEnableRowGroup() {
         return enableRowGroup;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnableRowGroup(Boolean enableRowGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableRowGroup(Boolean enableRowGroup) {
         this.enableRowGroup = enableRowGroup;
         return (J) this;
     }
 
     @Override
-    public Boolean getEnablePivot()
-    {
+    public Boolean getEnablePivot() {
         return super.getEnablePivot();
     }
 
     @Override
-    public @org.jspecify.annotations.NonNull J setEnablePivot(Boolean enablePivot)
-    {
+    public @org.jspecify.annotations.NonNull J setEnablePivot(Boolean enablePivot) {
         super.setEnablePivot(enablePivot);
         return (J) this;
     }
 
     @Override
-    public Boolean getPivot()
-    {
+    public Boolean getPivot() {
         return super.getPivot();
     }
 
     @Override
-    public @org.jspecify.annotations.NonNull J setPivot(Boolean pivot)
-    {
+    public @org.jspecify.annotations.NonNull J setPivot(Boolean pivot) {
         super.setPivot(pivot);
         return (J) this;
     }
@@ -320,16 +314,14 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
      * Returns the configured cell data type. This may be a String (built-in or custom)
      * or the Boolean value false to disable data type inference.
      */
-    public Object getCellDataType()
-    {
+    public Object getCellDataType() {
         return cellDataType;
     }
 
     /**
      * Set a built-in cell data type using the enum.
      */
-    public @org.jspecify.annotations.NonNull J setCellDataType(CellDataType type)
-    {
+    public @org.jspecify.annotations.NonNull J setCellDataType(CellDataType type) {
         this.cellDataType = type == null ? null : type.toString();
         return (J) this;
     }
@@ -337,8 +329,7 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
     /**
      * Set a custom cell data type by name (e.g. "myCustomType").
      */
-    public @org.jspecify.annotations.NonNull J setCellDataType(String customType)
-    {
+    public @org.jspecify.annotations.NonNull J setCellDataType(String customType) {
         this.cellDataType = customType;
         return (J) this;
     }
@@ -346,169 +337,136 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
     /**
      * Disable cell data type inference for this column. Equivalent to setting cellDataType = false in AG Grid.
      */
-    public J disableCellDataTypeInference()
-    {
+    public J disableCellDataTypeInference() {
         this.cellDataType = Boolean.FALSE;
         return (J) this;
     }
 
-    public List<String> getAllowedAggFuncs()
-    {
+    public List<String> getAllowedAggFuncs() {
         return allowedAggFuncs;
     }
 
-    public @org.jspecify.annotations.NonNull J setAllowedAggFuncs(List<String> allowedAggFuncs)
-    {
+    public @org.jspecify.annotations.NonNull J setAllowedAggFuncs(List<String> allowedAggFuncs) {
         this.allowedAggFuncs = allowedAggFuncs;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAllowedAggFuncs(AggFunc... funcs)
-    {
-        if (funcs == null)
-        {
+    public @org.jspecify.annotations.NonNull J setAllowedAggFuncs(AggFunc... funcs) {
+        if (funcs == null) {
             this.allowedAggFuncs = null;
-        }
-        else
-        {
+        } else {
             this.allowedAggFuncs = new ArrayList<>();
-            Arrays.stream(funcs)
-                  .filter(Objects::nonNull)
-                  .forEach(f -> this.allowedAggFuncs.add(f.toString()));
+            Arrays.stream(funcs).filter(Objects::nonNull).forEach(f -> this.allowedAggFuncs.add(f.toString()));
         }
         return (J) this;
     }
 
-    public String getDefaultAggFunc()
-    {
+    public String getDefaultAggFunc() {
         return defaultAggFunc;
     }
 
-    public @org.jspecify.annotations.NonNull J setDefaultAggFunc(String defaultAggFunc)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultAggFunc(String defaultAggFunc) {
         this.defaultAggFunc = defaultAggFunc;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setDefaultAggFunc(AggFunc defaultAggFunc)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultAggFunc(AggFunc defaultAggFunc) {
         this.defaultAggFunc = defaultAggFunc == null ? null : defaultAggFunc.toString();
         return (J) this;
     }
 
-    public Object getGroupTotalRow()
-    {
+    public Object getGroupTotalRow() {
         return groupTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupTotalRow(GroupTotalRowPosition pos)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupTotalRow(GroupTotalRowPosition pos) {
         this.groupTotalRow = pos == null ? null : pos.toString();
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupTotalRowRawCallback(String rawCallback)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupTotalRowRawCallback(String rawCallback) {
         this.groupTotalRow = rawCallback; // left as raw string; user can provide callback signature string
         return (J) this;
     }
 
-    public Object getGrandTotalRow()
-    {
+    public Object getGrandTotalRow() {
         return grandTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setGrandTotalRow(GrandTotalRowPosition pos)
-    {
+    public @org.jspecify.annotations.NonNull J setGrandTotalRow(GrandTotalRowPosition pos) {
         this.grandTotalRow = pos == null ? null : pos.toString();
         return (J) this;
     }
 
-    public Boolean getSuppressAggFuncInHeader()
-    {
+    public Boolean getSuppressAggFuncInHeader() {
         return suppressAggFuncInHeader;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader) {
         this.suppressAggFuncInHeader = suppressAggFuncInHeader;
         return (J) this;
     }
 
-    public Boolean getAggregateOnlyChangedColumns()
-    {
+    public Boolean getAggregateOnlyChangedColumns() {
         return aggregateOnlyChangedColumns;
     }
 
-    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns) {
         this.aggregateOnlyChangedColumns = aggregateOnlyChangedColumns;
         return (J) this;
     }
 
-    public Boolean getSuppressAggFilteredOnly()
-    {
+    public Boolean getSuppressAggFilteredOnly() {
         return suppressAggFilteredOnly;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly) {
         this.suppressAggFilteredOnly = suppressAggFilteredOnly;
         return (J) this;
     }
 
-    public Object getGroupAggFiltering()
-    {
+    public Object getGroupAggFiltering() {
         return groupAggFiltering;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(Boolean groupAggFiltering)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(Boolean groupAggFiltering) {
         this.groupAggFiltering = groupAggFiltering;
         return (J) this;
     }
 
-    public Boolean getGroupSuppressBlankHeader()
-    {
+    public Boolean getGroupSuppressBlankHeader() {
         return groupSuppressBlankHeader;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader) {
         this.groupSuppressBlankHeader = groupSuppressBlankHeader;
         return (J) this;
     }
 
-    public Object getSuppressStickyTotalRow()
-    {
+    public Object getSuppressStickyTotalRow() {
         return suppressStickyTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppress)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppress) {
         this.suppressStickyTotalRow = suppress;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(StickyTotalRowSuppression which)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(StickyTotalRowSuppression which) {
         this.suppressStickyTotalRow = which == null ? null : which.toString();
         return (J) this;
     }
 
-    public Boolean getAlwaysAggregateAtRootLevel()
-    {
+    public Boolean getAlwaysAggregateAtRootLevel() {
         return alwaysAggregateAtRootLevel;
     }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel) {
         this.alwaysAggregateAtRootLevel = alwaysAggregateAtRootLevel;
         return (J) this;
     }
 
-    public String getGetGroupRowAgg()
-    {
+    public String getGetGroupRowAgg() {
         return getGroupRowAgg;
     }
 
@@ -516,8 +474,7 @@ public class AgGridEnterpriseColumnDef<J extends AgGridEnterpriseColumnDef<J>> e
      * Set a raw JavaScript function for getGroupRowAgg, serialized without quotes.
      * Example: "params => { return { sum: params.nodes.reduce((a,n)=>a+n.data.value,0) }; }"
      */
-    public @org.jspecify.annotations.NonNull J setGetGroupRowAgg(String getGroupRowAggRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setGetGroupRowAgg(String getGroupRowAggRaw) {
         this.getGroupRowAgg = getGroupRowAggRaw;
         return (J) this;
     }

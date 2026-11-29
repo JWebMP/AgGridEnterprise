@@ -11,10 +11,12 @@ import java.util.Map;
  * Encapsulates chart type, data source mapping, themes, and linking metadata
  * for coordinating between grid and chart.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ChartConfiguration
-{
+public class ChartConfiguration {
     /**
      * Unique identifier for the chart within the grid context.
      */
@@ -98,157 +100,128 @@ public class ChartConfiguration
 
     // ===== Constructors =====
 
-    public ChartConfiguration()
-    {
-    }
+    public ChartConfiguration() {}
 
-    public ChartConfiguration(String chartId, String chartType)
-    {
+    public ChartConfiguration(String chartId, String chartType) {
         this.chartId = chartId;
         this.chartType = chartType;
     }
 
     // ===== Getters & Setters (Fluent) =====
 
-    public String getChartId()
-    {
+    public String getChartId() {
         return chartId;
     }
 
-    public ChartConfiguration setChartId(String chartId)
-    {
+    public ChartConfiguration setChartId(String chartId) {
         this.chartId = chartId;
         return this;
     }
 
-    public String getChartType()
-    {
+    public String getChartType() {
         return chartType;
     }
 
-    public ChartConfiguration setChartType(String chartType)
-    {
+    public ChartConfiguration setChartType(String chartType) {
         this.chartType = chartType;
         return this;
     }
 
-    public String getDataBridgeId()
-    {
+    public String getDataBridgeId() {
         return dataBridgeId;
     }
 
-    public ChartConfiguration setDataBridgeId(String dataBridgeId)
-    {
+    public ChartConfiguration setDataBridgeId(String dataBridgeId) {
         this.dataBridgeId = dataBridgeId;
         return this;
     }
 
-    public String getLinkedGridId()
-    {
+    public String getLinkedGridId() {
         return linkedGridId;
     }
 
-    public ChartConfiguration setLinkedGridId(String linkedGridId)
-    {
+    public ChartConfiguration setLinkedGridId(String linkedGridId) {
         this.linkedGridId = linkedGridId;
         return this;
     }
 
-    public Map<String, String> getFieldMapping()
-    {
+    public Map<String, String> getFieldMapping() {
         return fieldMapping;
     }
 
-    public ChartConfiguration setFieldMapping(Map<String, String> fieldMapping)
-    {
+    public ChartConfiguration setFieldMapping(Map<String, String> fieldMapping) {
         this.fieldMapping = fieldMapping;
         return this;
     }
 
-    public String getTitle()
-    {
+    public String getTitle() {
         return title;
     }
 
-    public ChartConfiguration setTitle(String title)
-    {
+    public ChartConfiguration setTitle(String title) {
         this.title = title;
         return this;
     }
 
-    public java.util.List<String> getThemes()
-    {
+    public java.util.List<String> getThemes() {
         return themes;
     }
 
-    public ChartConfiguration setThemes(java.util.List<String> themes)
-    {
+    public ChartConfiguration setThemes(java.util.List<String> themes) {
         this.themes = themes;
         return this;
     }
 
-    public Object getThemeOverrides()
-    {
+    public Object getThemeOverrides() {
         return themeOverrides;
     }
 
-    public ChartConfiguration setThemeOverrides(Object themeOverrides)
-    {
+    public ChartConfiguration setThemeOverrides(Object themeOverrides) {
         this.themeOverrides = themeOverrides;
         return this;
     }
 
-    public Boolean getEnableCrossFiltering()
-    {
+    public Boolean getEnableCrossFiltering() {
         return enableCrossFiltering;
     }
 
-    public ChartConfiguration setEnableCrossFiltering(Boolean enableCrossFiltering)
-    {
+    public ChartConfiguration setEnableCrossFiltering(Boolean enableCrossFiltering) {
         this.enableCrossFiltering = enableCrossFiltering;
         return this;
     }
 
-    public Boolean getEnableSelectionSync()
-    {
+    public Boolean getEnableSelectionSync() {
         return enableSelectionSync;
     }
 
-    public ChartConfiguration setEnableSelectionSync(Boolean enableSelectionSync)
-    {
+    public ChartConfiguration setEnableSelectionSync(Boolean enableSelectionSync) {
         this.enableSelectionSync = enableSelectionSync;
         return this;
     }
 
-    public Boolean getEnableToolbar()
-    {
+    public Boolean getEnableToolbar() {
         return enableToolbar;
     }
 
-    public ChartConfiguration setEnableToolbar(Boolean enableToolbar)
-    {
+    public ChartConfiguration setEnableToolbar(Boolean enableToolbar) {
         this.enableToolbar = enableToolbar;
         return this;
     }
 
-    public String getContainerId()
-    {
+    public String getContainerId() {
         return containerId;
     }
 
-    public ChartConfiguration setContainerId(String containerId)
-    {
+    public ChartConfiguration setContainerId(String containerId) {
         this.containerId = containerId;
         return this;
     }
 
-    public Object getCustomOptions()
-    {
+    public Object getCustomOptions() {
         return customOptions;
     }
 
-    public ChartConfiguration setCustomOptions(Object customOptions)
-    {
+    public ChartConfiguration setCustomOptions(Object customOptions) {
         this.customOptions = customOptions;
         return this;
     }

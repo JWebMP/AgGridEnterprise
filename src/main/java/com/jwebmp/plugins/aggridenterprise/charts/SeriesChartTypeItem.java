@@ -8,8 +8,7 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
  * Represents one item in the seriesChartTypes array for combination (customCombo) charts.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SeriesChartTypeItem extends JavaScriptPart<SeriesChartTypeItem>
-{
+public class SeriesChartTypeItem extends JavaScriptPart<SeriesChartTypeItem> {
     /**
      * Column id for the series (colId in AG Grid)
      */
@@ -28,41 +27,34 @@ public class SeriesChartTypeItem extends JavaScriptPart<SeriesChartTypeItem>
     @JsonProperty("secondaryAxis")
     private Boolean secondaryAxis;
 
-    public String getColId()
-    {
+    public String getColId() {
         return colId;
     }
 
-    public SeriesChartTypeItem setColId(String colId)
-    {
+    public SeriesChartTypeItem setColId(String colId) {
         this.colId = colId;
         return this;
     }
 
-    public String getChartType()
-    {
+    public String getChartType() {
         return chartType;
     }
 
-    public SeriesChartTypeItem setChartType(String chartType)
-    {
+    public SeriesChartTypeItem setChartType(String chartType) {
         this.chartType = chartType;
         return this;
     }
 
-    public SeriesChartTypeItem setChartType(GridChartType chartType)
-    {
+    public SeriesChartTypeItem setChartType(GridChartType chartType) {
         this.chartType = chartType == null ? null : chartType.toString();
         return this;
     }
 
-    public Boolean getSecondaryAxis()
-    {
+    public Boolean getSecondaryAxis() {
         return secondaryAxis;
     }
 
-    public SeriesChartTypeItem setSecondaryAxis(Boolean secondaryAxis)
-    {
+    public SeriesChartTypeItem setSecondaryAxis(Boolean secondaryAxis) {
         this.secondaryAxis = secondaryAxis;
         return this;
     }

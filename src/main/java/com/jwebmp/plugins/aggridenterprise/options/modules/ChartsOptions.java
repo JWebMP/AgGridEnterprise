@@ -14,10 +14,12 @@ import java.util.List;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ChartsOptions<J extends ChartsOptions<J>>
-{
+public class ChartsOptions<J extends ChartsOptions<J>> {
     @JsonIgnore
     private transient J parent;
 
@@ -91,12 +93,9 @@ public class ChartsOptions<J extends ChartsOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public ChartsOptions()
-    {
-    }
+    public ChartsOptions() {}
 
-    public ChartsOptions(J parent)
-    {
+    public ChartsOptions(J parent) {
         this.parent = parent;
     }
 
@@ -105,130 +104,107 @@ public class ChartsOptions<J extends ChartsOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public ChartsOptions<J> setParent(J parent)
-    {
+    public ChartsOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getEnableCharts()
-    {
+    public Boolean getEnableCharts() {
         return enableCharts;
     }
 
-    public ChartsOptions<J> setEnableCharts(Boolean enableCharts)
-    {
+    public ChartsOptions<J> setEnableCharts(Boolean enableCharts) {
         this.enableCharts = enableCharts;
         return this;
     }
 
-    public List<String> getChartThemes()
-    {
+    public List<String> getChartThemes() {
         return chartThemes;
     }
 
-    public ChartsOptions<J> setChartThemes(List<String> chartThemes)
-    {
+    public ChartsOptions<J> setChartThemes(List<String> chartThemes) {
         this.chartThemes = chartThemes;
         return this;
     }
 
-    public Object getChartThemeOverrides()
-    {
+    public Object getChartThemeOverrides() {
         return chartThemeOverrides;
     }
 
-    public ChartsOptions<J> setChartThemeOverrides(Object chartThemeOverrides)
-    {
+    public ChartsOptions<J> setChartThemeOverrides(Object chartThemeOverrides) {
         this.chartThemeOverrides = chartThemeOverrides;
         return this;
     }
 
-    public Object getChartToolPanelsDef()
-    {
+    public Object getChartToolPanelsDef() {
         return chartToolPanelsDef;
     }
 
-    public ChartsOptions<J> setChartToolPanelsDef(Object chartToolPanelsDef)
-    {
+    public ChartsOptions<J> setChartToolPanelsDef(Object chartToolPanelsDef) {
         this.chartToolPanelsDef = chartToolPanelsDef;
         return this;
     }
 
-    public Object getChartGroupsDef()
-    {
+    public Object getChartGroupsDef() {
         return chartGroupsDef;
     }
 
-    public ChartsOptions<J> setChartGroupsDef(Object chartGroupsDef)
-    {
+    public ChartsOptions<J> setChartGroupsDef(Object chartGroupsDef) {
         this.chartGroupsDef = chartGroupsDef;
         return this;
     }
 
-    public Boolean getSuppressChartToolPanelsButton()
-    {
+    public Boolean getSuppressChartToolPanelsButton() {
         return suppressChartToolPanelsButton;
     }
 
-    public ChartsOptions<J> setSuppressChartToolPanelsButton(Boolean suppressChartToolPanelsButton)
-    {
+    public ChartsOptions<J> setSuppressChartToolPanelsButton(Boolean suppressChartToolPanelsButton) {
         this.suppressChartToolPanelsButton = suppressChartToolPanelsButton;
         return this;
     }
 
-    public Object getGetChartToolbarItems()
-    {
+    public Object getGetChartToolbarItems() {
         return getChartToolbarItems;
     }
 
-    public ChartsOptions<J> setGetChartToolbarItems(Object getChartToolbarItems)
-    {
+    public ChartsOptions<J> setGetChartToolbarItems(Object getChartToolbarItems) {
         this.getChartToolbarItems = getChartToolbarItems;
         return this;
     }
 
-    public Object getCreateChartContainer()
-    {
+    public Object getCreateChartContainer() {
         return createChartContainer;
     }
 
-    public ChartsOptions<J> setCreateChartContainer(Object createChartContainer)
-    {
+    public ChartsOptions<J> setCreateChartContainer(Object createChartContainer) {
         this.createChartContainer = createChartContainer;
         return this;
     }
 
-    public Object getCustomChartThemes()
-    {
+    public Object getCustomChartThemes() {
         return customChartThemes;
     }
 
-    public ChartsOptions<J> setCustomChartThemes(Object customChartThemes)
-    {
+    public ChartsOptions<J> setCustomChartThemes(Object customChartThemes) {
         this.customChartThemes = customChartThemes;
         return this;
     }
 
-    public Object getChartMenuItems()
-    {
+    public Object getChartMenuItems() {
         return chartMenuItems;
     }
 
-    public ChartsOptions<J> setChartMenuItems(Object chartMenuItems)
-    {
+    public ChartsOptions<J> setChartMenuItems(Object chartMenuItems) {
         this.chartMenuItems = chartMenuItems;
         return this;
     }

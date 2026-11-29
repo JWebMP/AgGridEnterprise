@@ -10,13 +10,15 @@ import lombok.experimental.Accessors;
 /**
  * Status bar panel definition for AG Grid Enterprise.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Getter
 @Setter
 @Accessors(chain = true)
-public class StatusBarPanelDef
-{
+public class StatusBarPanelDef {
     /** Built-in panel key or custom component reference (string), e.g. 'agAggregationComponent' */
     @JsonProperty("statusPanel")
     private String statusPanel;
@@ -33,46 +35,38 @@ public class StatusBarPanelDef
     @JsonProperty("statusPanelParams")
     private Object statusPanelParams;
 
-    public String getStatusPanel()
-    {
+    public String getStatusPanel() {
         return statusPanel;
     }
 
-    public StatusBarPanelDef setStatusPanel(String statusPanel)
-    {
+    public StatusBarPanelDef setStatusPanel(String statusPanel) {
         this.statusPanel = statusPanel;
         return this;
     }
 
-    public String getAlign()
-    {
+    public String getAlign() {
         return align;
     }
 
-    public StatusBarPanelDef setAlign(String align)
-    {
+    public StatusBarPanelDef setAlign(String align) {
         this.align = align;
         return this;
     }
 
-    public String getKey()
-    {
+    public String getKey() {
         return key;
     }
 
-    public StatusBarPanelDef setKey(String key)
-    {
+    public StatusBarPanelDef setKey(String key) {
         this.key = key;
         return this;
     }
 
-    public Object getStatusPanelParams()
-    {
+    public Object getStatusPanelParams() {
         return statusPanelParams;
     }
 
-    public StatusBarPanelDef setStatusPanelParams(Object statusPanelParams)
-    {
+    public StatusBarPanelDef setStatusPanelParams(Object statusPanelParams) {
         this.statusPanelParams = statusPanelParams;
         return this;
     }

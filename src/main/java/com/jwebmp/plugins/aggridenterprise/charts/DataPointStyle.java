@@ -10,8 +10,7 @@ import org.jspecify.annotations.Nullable;
  * Supports color, size, opacity, and custom styling.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class DataPointStyle extends JavaScriptPart<DataPointStyle>
-{
+public class DataPointStyle extends JavaScriptPart<DataPointStyle> {
     @JsonProperty("fill")
     @Nullable
     private String fill;
@@ -32,71 +31,58 @@ public class DataPointStyle extends JavaScriptPart<DataPointStyle>
     @Nullable
     private Integer size;
 
-    public DataPointStyle()
-    {
-    }
+    public DataPointStyle() {}
 
-    public DataPointStyle(@Nullable String fill)
-    {
+    public DataPointStyle(@Nullable String fill) {
         this.fill = fill;
     }
 
     @Nullable
-    public String getFill()
-    {
+    public String getFill() {
         return fill;
     }
 
-    public DataPointStyle setFill(@Nullable String fill)
-    {
+    public DataPointStyle setFill(@Nullable String fill) {
         this.fill = fill;
         return this;
     }
 
     @Nullable
-    public String getStroke()
-    {
+    public String getStroke() {
         return stroke;
     }
 
-    public DataPointStyle setStroke(@Nullable String stroke)
-    {
+    public DataPointStyle setStroke(@Nullable String stroke) {
         this.stroke = stroke;
         return this;
     }
 
     @Nullable
-    public Double getOpacity()
-    {
+    public Double getOpacity() {
         return opacity;
     }
 
-    public DataPointStyle setOpacity(@Nullable Double opacity)
-    {
+    public DataPointStyle setOpacity(@Nullable Double opacity) {
         this.opacity = opacity;
         return this;
     }
 
     @Nullable
-    public Integer getStrokeWidth()
-    {
+    public Integer getStrokeWidth() {
         return strokeWidth;
     }
 
-    public DataPointStyle setStrokeWidth(@Nullable Integer strokeWidth)
-    {
+    public DataPointStyle setStrokeWidth(@Nullable Integer strokeWidth) {
         this.strokeWidth = strokeWidth;
         return this;
     }
 
     @Nullable
-    public Integer getSize()
-    {
+    public Integer getSize() {
         return size;
     }
 
-    public DataPointStyle setSize(@Nullable Integer size)
-    {
+    public DataPointStyle setSize(@Nullable Integer size) {
         this.size = size;
         return this;
     }

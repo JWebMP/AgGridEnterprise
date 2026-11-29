@@ -9,10 +9,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * According to AG Grid docs, grid option "rowNumbers" accepts boolean | RowNumbersOptions.
  * Keep this POJO minimal and extend as needed.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RowNumbersOptions
-{
+public class RowNumbersOptions {
     /** Width of the row number column in pixels (if supported). */
     @JsonProperty("width")
     private Integer width;
@@ -25,35 +27,29 @@ public class RowNumbersOptions
     @JsonProperty("headerName")
     private String headerName;
 
-    public Integer getWidth()
-    {
+    public Integer getWidth() {
         return width;
     }
 
-    public RowNumbersOptions setWidth(Integer width)
-    {
+    public RowNumbersOptions setWidth(Integer width) {
         this.width = width;
         return this;
     }
 
-    public String getPinned()
-    {
+    public String getPinned() {
         return pinned;
     }
 
-    public RowNumbersOptions setPinned(String pinned)
-    {
+    public RowNumbersOptions setPinned(String pinned) {
         this.pinned = pinned;
         return this;
     }
 
-    public String getHeaderName()
-    {
+    public String getHeaderName() {
         return headerName;
     }
 
-    public RowNumbersOptions setHeaderName(String headerName)
-    {
+    public RowNumbersOptions setHeaderName(String headerName) {
         this.headerName = headerName;
         return this;
     }

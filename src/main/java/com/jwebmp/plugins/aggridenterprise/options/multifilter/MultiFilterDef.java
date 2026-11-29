@@ -9,7 +9,10 @@ import com.jwebmp.plugins.aggrid.options.filters.IFilterParams;
 /**
  * Concrete implementation of a child filter definition inside a Multi Filter.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public final class MultiFilterDef implements IMultiFilterDef<MultiFilterDef> {
 
@@ -106,7 +109,8 @@ public final class MultiFilterDef implements IMultiFilterDef<MultiFilterDef> {
     }
 
     @Override
-    public MultiFilterDef setFilterValueGetter(com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter) {
+    public MultiFilterDef setFilterValueGetter(
+            com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter) {
         this.filterValueGetter = filterValueGetter;
         return this;
     }

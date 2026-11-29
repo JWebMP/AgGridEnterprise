@@ -13,8 +13,7 @@ import java.util.Map;
  * This object serialises to a JSON/TS literal that can be passed to api.createRangeChart(params).
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParams>
-{
+public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParams> {
     /**
      * Range chart type: groupedColumn, line, area, scatter, pie, etc. See GridChartType
      */
@@ -70,102 +69,84 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
     @JsonProperty("seriesColorConfig")
     private SeriesColorConfiguration seriesColorConfig;
 
-    public String getChartType()
-    {
+    public String getChartType() {
         return chartType;
     }
 
-    public CreateRangeChartParams setChartType(String chartType)
-    {
+    public CreateRangeChartParams setChartType(String chartType) {
         this.chartType = chartType;
         return this;
     }
 
-    public CreateRangeChartParams setChartType(GridChartType chartType)
-    {
+    public CreateRangeChartParams setChartType(GridChartType chartType) {
         this.chartType = chartType == null ? null : chartType.toString();
         return this;
     }
 
-    public ChartParamsCellRange getCellRange()
-    {
+    public ChartParamsCellRange getCellRange() {
         return cellRange;
     }
 
-    public CreateRangeChartParams setCellRange(ChartParamsCellRange cellRange)
-    {
+    public CreateRangeChartParams setCellRange(ChartParamsCellRange cellRange) {
         this.cellRange = cellRange;
         return this;
     }
 
-    public String getAggFunc()
-    {
+    public String getAggFunc() {
         return aggFunc;
     }
 
-    public CreateRangeChartParams setAggFunc(String aggFunc)
-    {
+    public CreateRangeChartParams setAggFunc(String aggFunc) {
         this.aggFunc = aggFunc;
         return this;
     }
 
-    public Boolean getSuppressChartRanges()
-    {
+    public Boolean getSuppressChartRanges() {
         return suppressChartRanges;
     }
 
-    public CreateRangeChartParams setSuppressChartRanges(Boolean suppressChartRanges)
-    {
+    public CreateRangeChartParams setSuppressChartRanges(Boolean suppressChartRanges) {
         this.suppressChartRanges = suppressChartRanges;
         return this;
     }
 
-    public String getChartThemeName()
-    {
+    public String getChartThemeName() {
         return chartThemeName;
     }
 
-    public CreateRangeChartParams setChartThemeName(String chartThemeName)
-    {
+    public CreateRangeChartParams setChartThemeName(String chartThemeName) {
         this.chartThemeName = chartThemeName;
         return this;
     }
 
-    public Map<String, Object> getChartThemeOverrides()
-    {
+    public Map<String, Object> getChartThemeOverrides() {
         return chartThemeOverrides;
     }
 
-    public CreateRangeChartParams setChartThemeOverrides(Map<String, Object> chartThemeOverrides)
-    {
+    public CreateRangeChartParams setChartThemeOverrides(Map<String, Object> chartThemeOverrides) {
         this.chartThemeOverrides = chartThemeOverrides;
         return this;
     }
 
-    public List<SeriesChartTypeItem> getSeriesChartTypes()
-    {
+    public List<SeriesChartTypeItem> getSeriesChartTypes() {
         return seriesChartTypes;
     }
 
-    public CreateRangeChartParams setSeriesChartTypes(List<SeriesChartTypeItem> seriesChartTypes)
-    {
+    public CreateRangeChartParams setSeriesChartTypes(List<SeriesChartTypeItem> seriesChartTypes) {
         this.seriesChartTypes = seriesChartTypes;
         return this;
     }
 
-    public Boolean getUnlinkChart()
-    {
+    public Boolean getUnlinkChart() {
         return unlinkChart;
     }
 
-    public CreateRangeChartParams setUnlinkChart(Boolean unlinkChart)
-    {
+    public CreateRangeChartParams setUnlinkChart(Boolean unlinkChart) {
         this.unlinkChart = unlinkChart;
         return this;
     }
 
-    public String getChartContainerRaw()
-    {
+    public String getChartContainerRaw() {
         return chartContainerRaw;
     }
 
@@ -173,19 +154,16 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Set a raw TS expression to identify the container element.
      * Example: setChartContainerTs("document.querySelector('#myChart') as HTMLElement");
      */
-    public CreateRangeChartParams setChartContainerTs(String chartContainerTsExpression)
-    {
+    public CreateRangeChartParams setChartContainerTs(String chartContainerTsExpression) {
         this.chartContainerRaw = chartContainerTsExpression;
         return this;
     }
 
-    public SeriesColorConfiguration getSeriesColorConfig()
-    {
+    public SeriesColorConfiguration getSeriesColorConfig() {
         return seriesColorConfig;
     }
 
-    public CreateRangeChartParams setSeriesColorConfig(SeriesColorConfiguration seriesColorConfig)
-    {
+    public CreateRangeChartParams setSeriesColorConfig(SeriesColorConfiguration seriesColorConfig) {
         this.seriesColorConfig = seriesColorConfig;
         return this;
     }
@@ -194,10 +172,8 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable VALUE_GRADIENT series coloring.
      * Colors smoothly transition from minColor to maxColor based on data values.
      */
-    public CreateRangeChartParams setValueGradientColors(String minColor, String maxColor)
-    {
-        if (this.seriesColorConfig == null)
-        {
+    public CreateRangeChartParams setValueGradientColors(String minColor, String maxColor) {
+        if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();
         }
         this.seriesColorConfig.setValueGradientColors(minColor, maxColor);
@@ -208,10 +184,8 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable VALUE_RANGE series coloring.
      * Maps specific value thresholds to corresponding colors.
      */
-    public CreateRangeChartParams setValueRangeColors(Map<Number, String> thresholds)
-    {
-        if (this.seriesColorConfig == null)
-        {
+    public CreateRangeChartParams setValueRangeColors(Map<Number, String> thresholds) {
+        if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();
         }
         this.seriesColorConfig.setValueRangeColors(thresholds);
@@ -222,10 +196,8 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable POSITIVE_NEGATIVE series coloring.
      * Uses specified colors for positive and negative values.
      */
-    public CreateRangeChartParams setPositiveNegativeColors(String positiveColor, String negativeColor)
-    {
-        if (this.seriesColorConfig == null)
-        {
+    public CreateRangeChartParams setPositiveNegativeColors(String positiveColor, String negativeColor) {
+        if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();
         }
         this.seriesColorConfig.setPositiveNegativeColors(positiveColor, negativeColor);
@@ -236,10 +208,9 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable POSITIVE_NEGATIVE series coloring with zero color.
      * Uses specified colors for positive, negative, and zero values.
      */
-    public CreateRangeChartParams setPositiveNegativeColors(String positiveColor, String negativeColor, String zeroColor)
-    {
-        if (this.seriesColorConfig == null)
-        {
+    public CreateRangeChartParams setPositiveNegativeColors(
+            String positiveColor, String negativeColor, String zeroColor) {
+        if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();
         }
         this.seriesColorConfig.setPositiveNegativeColors(positiveColor, negativeColor, zeroColor);
@@ -250,10 +221,8 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable CUSTOM_CALLBACK series coloring with a raw JS function.
      * Example: setCustomColorFunction("(value) => value > 100 ? 'green' : 'red'");
      */
-    public CreateRangeChartParams setCustomColorFunction(String colorFunction)
-    {
-        if (this.seriesColorConfig == null)
-        {
+    public CreateRangeChartParams setCustomColorFunction(String colorFunction) {
+        if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();
         }
         this.seriesColorConfig.setCustomColorFunction(colorFunction);

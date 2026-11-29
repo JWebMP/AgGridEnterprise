@@ -12,10 +12,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
-{
+public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>> {
     @JsonIgnore
     private transient J parent;
 
@@ -40,12 +42,9 @@ public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public SideBarAndStatusBarOptions()
-    {
-    }
+    public SideBarAndStatusBarOptions() {}
 
-    public SideBarAndStatusBarOptions(J parent)
-    {
+    public SideBarAndStatusBarOptions(J parent) {
         this.parent = parent;
     }
 
@@ -54,53 +53,44 @@ public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public SideBarAndStatusBarOptions<J> setParent(J parent)
-    {
+    public SideBarAndStatusBarOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getAllowDragFromColumnsToolPanel()
-    {
+    public Boolean getAllowDragFromColumnsToolPanel() {
         return allowDragFromColumnsToolPanel;
     }
 
-    public SideBarAndStatusBarOptions<J> setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel)
-    {
+    public SideBarAndStatusBarOptions<J> setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel) {
         this.allowDragFromColumnsToolPanel = allowDragFromColumnsToolPanel;
         return this;
     }
 
-    public Object getStatusBar()
-    {
+    public Object getStatusBar() {
         return statusBar;
     }
 
-    public SideBarAndStatusBarOptions<J> setStatusBar(Object statusBar)
-    {
+    public SideBarAndStatusBarOptions<J> setStatusBar(Object statusBar) {
         this.statusBar = statusBar;
         return this;
     }
 
-    public Object getSideBar()
-    {
+    public Object getSideBar() {
         return sideBar;
     }
 
-    public SideBarAndStatusBarOptions<J> setSideBar(Object sideBar)
-    {
+    public SideBarAndStatusBarOptions<J> setSideBar(Object sideBar) {
         this.sideBar = sideBar;
         return this;
     }

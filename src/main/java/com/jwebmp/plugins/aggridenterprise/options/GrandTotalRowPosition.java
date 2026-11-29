@@ -4,8 +4,7 @@ package com.jwebmp.plugins.aggridenterprise.options;
  * Enum for grand total row positioning in AG Grid Enterprise.
  * Defines where grand total rows are displayed in the grid.
  */
-public enum GrandTotalRowPosition
-{
+public enum GrandTotalRowPosition {
     TOP("top"),
     BOTTOM("bottom"),
     PINNED_TOP("pinnedTop"),
@@ -13,13 +12,11 @@ public enum GrandTotalRowPosition
 
     private final String json;
 
-    GrandTotalRowPosition(String json)
-    {
+    GrandTotalRowPosition(String json) {
         this.json = json;
     }
 
-    public String getJson()
-    {
+    public String getJson() {
         return json;
     }
 }

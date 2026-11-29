@@ -14,10 +14,12 @@ import java.util.Map;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AggregationOptions<J extends AggregationOptions<J>>
-{
+public class AggregationOptions<J extends AggregationOptions<J>> {
     @JsonIgnore
     private transient J parent;
 
@@ -29,12 +31,9 @@ public class AggregationOptions<J extends AggregationOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public AggregationOptions()
-    {
-    }
+    public AggregationOptions() {}
 
-    public AggregationOptions(J parent)
-    {
+    public AggregationOptions(J parent) {
         this.parent = parent;
     }
 
@@ -43,31 +42,26 @@ public class AggregationOptions<J extends AggregationOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public AggregationOptions<J> setParent(J parent)
-    {
+    public AggregationOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getSuppressSetFilterByDefault()
-    {
+    public Boolean getSuppressSetFilterByDefault() {
         return suppressSetFilterByDefault;
     }
 
-    public AggregationOptions<J> setSuppressSetFilterByDefault(Boolean suppressSetFilterByDefault)
-    {
+    public AggregationOptions<J> setSuppressSetFilterByDefault(Boolean suppressSetFilterByDefault) {
         this.suppressSetFilterByDefault = suppressSetFilterByDefault;
         return this;
     }

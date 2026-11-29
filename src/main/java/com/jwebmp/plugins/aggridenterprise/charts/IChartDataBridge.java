@@ -16,8 +16,7 @@ import java.util.Map;
  *
  * @param <T> Row data type (typically a map or POJO representing a grid row)
  */
-public interface IChartDataBridge<T>
-{
+public interface IChartDataBridge<T> {
     /**
      * Get the grid row data to be consumed by charts.
      * Charts typically use this to populate series or categories.
@@ -90,8 +89,7 @@ public interface IChartDataBridge<T>
      * Listener for chart interactions that may affect the grid.
      * Implementations decide whether to propagate changes to the grid.
      */
-    interface ChartInteractionListener
-    {
+    interface ChartInteractionListener {
         /**
          * Called when a chart interaction occurs.
          *

@@ -11,7 +11,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Comprehensive test suite for dynamic series coloring feature.
- * 
+ *
  * Tests cover:
  * - SeriesColorStrategy enum
  * - DataPointStyle class with fluent API and Jackson serialization
@@ -133,11 +133,11 @@ public class DynamicSeriesColoringTest {
     @Test
     void testDataPointStyleFluentApi() {
         DataPointStyle style = new DataPointStyle()
-            .setFill("#FF0000")
-            .setStroke("#000000")
-            .setOpacity(0.9)
-            .setStrokeWidth(3)
-            .setSize(8);
+                .setFill("#FF0000")
+                .setStroke("#000000")
+                .setOpacity(0.9)
+                .setStrokeWidth(3)
+                .setSize(8);
 
         assertEquals("#FF0000", style.getFill());
         assertEquals("#000000", style.getStroke());
@@ -149,11 +149,11 @@ public class DynamicSeriesColoringTest {
     @Test
     void testDataPointStyleJsonSerialization() throws Exception {
         DataPointStyle style = new DataPointStyle()
-            .setFill("#FF0000")
-            .setStroke("#000000")
-            .setOpacity(0.8)
-            .setStrokeWidth(2)
-            .setSize(6);
+                .setFill("#FF0000")
+                .setStroke("#000000")
+                .setOpacity(0.8)
+                .setStrokeWidth(2)
+                .setSize(6);
 
         String json = objectMapper.writeValueAsString(style);
 
@@ -211,7 +211,7 @@ public class DynamicSeriesColoringTest {
     @Test
     void testSolidStrategyConfiguration() {
         SeriesColorConfiguration config = new SeriesColorConfiguration(SeriesColorStrategy.SOLID)
-            .setColorPalette(java.util.Arrays.asList("#0066CC", "#FF6600", "#00AA00"));
+                .setColorPalette(java.util.Arrays.asList("#0066CC", "#FF6600", "#00AA00"));
 
         assertEquals("solid", config.getStrategy());
         assertEquals(3, config.getColorPalette().size());
@@ -219,8 +219,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testValueGradientStrategyConfiguration() {
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setValueGradientColors("#FFFFFF", "#FF0000");
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setValueGradientColors("#FFFFFF", "#FF0000");
 
         assertEquals("valueGradient", config.getStrategy());
         assertEquals("#FFFFFF", config.getMinColor());
@@ -229,8 +228,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testValueGradientConvenienceMethod() {
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setValueGradientColors("#0066CC", "#FF6600");
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setValueGradientColors("#0066CC", "#FF6600");
 
         assertEquals(SeriesColorStrategy.VALUE_GRADIENT.getStrategyName(), config.getStrategy());
         assertEquals("#0066CC", config.getMinColor());
@@ -245,8 +243,8 @@ public class DynamicSeriesColoringTest {
         thresholds.put(1000, "#FF0000");
 
         SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setStrategy(SeriesColorStrategy.VALUE_RANGE)
-            .setThresholds(thresholds);
+                .setStrategy(SeriesColorStrategy.VALUE_RANGE)
+                .setThresholds(thresholds);
 
         assertEquals("valueRange", config.getStrategy());
         assertEquals(3, config.getThresholds().size());
@@ -257,9 +255,9 @@ public class DynamicSeriesColoringTest {
     @Test
     void testAddThresholdMethod() {
         SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .addThreshold(0, "#00AA00")
-            .addThreshold(500, "#FFAA00")
-            .addThreshold(1000, "#FF0000");
+                .addThreshold(0, "#00AA00")
+                .addThreshold(500, "#FFAA00")
+                .addThreshold(1000, "#FF0000");
 
         assertEquals(3, config.getThresholds().size());
     }
@@ -271,8 +269,7 @@ public class DynamicSeriesColoringTest {
         thresholds.put(500, "#FFAA00");
         thresholds.put(1000, "#FF0000");
 
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setValueRangeColors(thresholds);
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setValueRangeColors(thresholds);
 
         assertEquals(SeriesColorStrategy.VALUE_RANGE.getStrategyName(), config.getStrategy());
         assertEquals(3, config.getThresholds().size());
@@ -280,8 +277,8 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testPositiveNegativeStrategy2Params() {
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setPositiveNegativeColors("#00AA00", "#FF0000");
+        SeriesColorConfiguration config =
+                new SeriesColorConfiguration().setPositiveNegativeColors("#00AA00", "#FF0000");
 
         assertEquals("positiveNegative", config.getStrategy());
         assertEquals("#00AA00", config.getPositiveColor());
@@ -291,8 +288,8 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testPositiveNegativeStrategy3Params() {
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setPositiveNegativeColors("#00AA00", "#FF0000", "#CCCCCC");
+        SeriesColorConfiguration config =
+                new SeriesColorConfiguration().setPositiveNegativeColors("#00AA00", "#FF0000", "#CCCCCC");
 
         assertEquals("positiveNegative", config.getStrategy());
         assertEquals("#00AA00", config.getPositiveColor());
@@ -303,8 +300,7 @@ public class DynamicSeriesColoringTest {
     @Test
     void testCustomCallbackStrategyConfiguration() {
         String jsFunction = "(value) => value > 100 ? '#FF0000' : '#00AA00'";
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setCustomColorFunction(jsFunction);
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setCustomColorFunction(jsFunction);
 
         assertEquals("customCallback", config.getStrategy());
         assertEquals(jsFunction, config.getColorFunctionRaw());
@@ -313,11 +309,11 @@ public class DynamicSeriesColoringTest {
     @Test
     void testSeriesColorConfigurationFluentApi() {
         SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setStrategy(SeriesColorStrategy.VALUE_GRADIENT)
-            .setMinColor("#FFFFFF")
-            .setMaxColor("#FF0000")
-            .setMinValue(0)
-            .setMaxValue(1000);
+                .setStrategy(SeriesColorStrategy.VALUE_GRADIENT)
+                .setMinColor("#FFFFFF")
+                .setMaxColor("#FF0000")
+                .setMinValue(0)
+                .setMaxValue(1000);
 
         assertEquals("valueGradient", config.getStrategy());
         assertEquals("#FFFFFF", config.getMinColor());
@@ -326,8 +322,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testSeriesColorConfigurationJsonSerialization() throws Exception {
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setValueGradientColors("#FFFFFF", "#FF0000");
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setValueGradientColors("#FFFFFF", "#FF0000");
 
         String json = objectMapper.writeValueAsString(config);
 
@@ -364,8 +359,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testCreateRangeChartParamsValueGradientConvenience() {
-        CreateRangeChartParams params = new CreateRangeChartParams()
-            .setValueGradientColors("#FFFFFF", "#FF0000");
+        CreateRangeChartParams params = new CreateRangeChartParams().setValueGradientColors("#FFFFFF", "#FF0000");
 
         assertNotNull(params.getSeriesColorConfig());
         assertEquals("valueGradient", params.getSeriesColorConfig().getStrategy());
@@ -379,8 +373,7 @@ public class DynamicSeriesColoringTest {
         thresholds.put(0, "#00AA00");
         thresholds.put(500, "#FFAA00");
 
-        CreateRangeChartParams params = new CreateRangeChartParams()
-            .setValueRangeColors(thresholds);
+        CreateRangeChartParams params = new CreateRangeChartParams().setValueRangeColors(thresholds);
 
         assertNotNull(params.getSeriesColorConfig());
         assertEquals("valueRange", params.getSeriesColorConfig().getStrategy());
@@ -389,8 +382,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testCreateRangeChartParamsPositiveNegativeConvenience2Params() {
-        CreateRangeChartParams params = new CreateRangeChartParams()
-            .setPositiveNegativeColors("#00AA00", "#FF0000");
+        CreateRangeChartParams params = new CreateRangeChartParams().setPositiveNegativeColors("#00AA00", "#FF0000");
 
         assertNotNull(params.getSeriesColorConfig());
         assertEquals("positiveNegative", params.getSeriesColorConfig().getStrategy());
@@ -400,8 +392,8 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testCreateRangeChartParamsPositiveNegativeConvenience3Params() {
-        CreateRangeChartParams params = new CreateRangeChartParams()
-            .setPositiveNegativeColors("#00AA00", "#FF0000", "#CCCCCC");
+        CreateRangeChartParams params =
+                new CreateRangeChartParams().setPositiveNegativeColors("#00AA00", "#FF0000", "#CCCCCC");
 
         assertNotNull(params.getSeriesColorConfig());
         assertEquals("positiveNegative", params.getSeriesColorConfig().getStrategy());
@@ -411,8 +403,7 @@ public class DynamicSeriesColoringTest {
     @Test
     void testCreateRangeChartParamsCustomColorFunctionConvenience() {
         String jsFunc = "(value) => value > 100 ? '#FF0000' : '#00AA00'";
-        CreateRangeChartParams params = new CreateRangeChartParams()
-            .setCustomColorFunction(jsFunc);
+        CreateRangeChartParams params = new CreateRangeChartParams().setCustomColorFunction(jsFunc);
 
         assertNotNull(params.getSeriesColorConfig());
         assertEquals("customCallback", params.getSeriesColorConfig().getStrategy());
@@ -422,9 +413,9 @@ public class DynamicSeriesColoringTest {
     @Test
     void testCreateRangeChartParamsFluentApiChaining() {
         CreateRangeChartParams params = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setValueGradientColors("#FFFFFF", "#FF0000")
-            .setSuppressChartRanges(true);
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setValueGradientColors("#FFFFFF", "#FF0000")
+                .setSuppressChartRanges(true);
 
         assertNotNull(params.getChartType());
         assertNotNull(params.getSeriesColorConfig());
@@ -443,8 +434,8 @@ public class DynamicSeriesColoringTest {
     @Test
     void testCreateRangeChartParamsJsonSerializationWithChartParams() throws Exception {
         CreateRangeChartParams params = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setValueGradientColors("#FFFFFF", "#FF0000");
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setValueGradientColors("#FFFFFF", "#FF0000");
 
         String json = objectMapper.writeValueAsString(params);
 
@@ -456,7 +447,8 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testCreateRangeChartParamsJsonDeserializationWithChartParams() throws Exception {
-        String json = "{\"chartType\":\"groupedColumn\",\"seriesColorConfig\":{\"strategy\":\"valueGradient\",\"minColor\":\"#FFFFFF\",\"maxColor\":\"#FF0000\"}}";
+        String json =
+                "{\"chartType\":\"groupedColumn\",\"seriesColorConfig\":{\"strategy\":\"valueGradient\",\"minColor\":\"#FFFFFF\",\"maxColor\":\"#FF0000\"}}";
         CreateRangeChartParams params = objectMapper.readValue(json, CreateRangeChartParams.class);
 
         assertEquals("groupedColumn", params.getChartType());
@@ -471,12 +463,13 @@ public class DynamicSeriesColoringTest {
     @Test
     void testScenarioSalesRevenueGradient() {
         CreateRangeChartParams chart = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setValueGradientColors("#E8F4F8", "#0066CC");
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setValueGradientColors("#E8F4F8", "#0066CC");
 
         assertNotNull(chart.getSeriesColorConfig());
-        assertEquals(SeriesColorStrategy.VALUE_GRADIENT.getStrategyName(), 
-            chart.getSeriesColorConfig().getStrategy());
+        assertEquals(
+                SeriesColorStrategy.VALUE_GRADIENT.getStrategyName(),
+                chart.getSeriesColorConfig().getStrategy());
     }
 
     @Test
@@ -487,8 +480,8 @@ public class DynamicSeriesColoringTest {
         performanceRanges.put(80, "#00AA00");
 
         CreateRangeChartParams chart = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_BAR)
-            .setValueRangeColors(performanceRanges);
+                .setChartType(GridChartType.GROUPED_BAR)
+                .setValueRangeColors(performanceRanges);
 
         assertNotNull(chart.getSeriesColorConfig());
         assertEquals(3, chart.getSeriesColorConfig().getThresholds().size());
@@ -497,8 +490,8 @@ public class DynamicSeriesColoringTest {
     @Test
     void testScenarioFinancialProfitLoss() {
         CreateRangeChartParams chart = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setPositiveNegativeColors("#0066CC", "#CC0000", "#999999");
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setPositiveNegativeColors("#0066CC", "#CC0000", "#999999");
 
         assertEquals("positiveNegative", chart.getSeriesColorConfig().getStrategy());
         assertEquals("#0066CC", chart.getSeriesColorConfig().getPositiveColor());
@@ -507,15 +500,14 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testScenarioMonitoringCustomSLA() {
-        String slaFunction = "(value) => {\n" +
-            "  if (value < 100) return '#00AA00';\n" +
-            "  if (value < 500) return '#FFAA00';\n" +
-            "  return '#FF0000';\n" +
-            "}";
+        String slaFunction = "(value) => {\n" + "  if (value < 100) return '#00AA00';\n"
+                + "  if (value < 500) return '#FFAA00';\n"
+                + "  return '#FF0000';\n"
+                + "}";
 
         CreateRangeChartParams chart = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setCustomColorFunction(slaFunction);
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setCustomColorFunction(slaFunction);
 
         assertEquals("customCallback", chart.getSeriesColorConfig().getStrategy());
         assertTrue(chart.getSeriesColorConfig().getColorFunctionRaw().contains("value < 100"));
@@ -524,15 +516,15 @@ public class DynamicSeriesColoringTest {
     @Test
     void testCompleteChartParamsRendering() throws Exception {
         ChartParamsCellRange cellRange = new ChartParamsCellRange()
-            .setRowStartIndex(0)
-            .setRowEndIndex(10)
-            .setColumns(java.util.Arrays.asList("sales", "region"));
+                .setRowStartIndex(0)
+                .setRowEndIndex(10)
+                .setColumns(java.util.Arrays.asList("sales", "region"));
 
         CreateRangeChartParams params = new CreateRangeChartParams()
-            .setChartType(GridChartType.GROUPED_COLUMN)
-            .setCellRange(cellRange)
-            .setValueGradientColors("#FFFFFF", "#FF0000")
-            .setSuppressChartRanges(false);
+                .setChartType(GridChartType.GROUPED_COLUMN)
+                .setCellRange(cellRange)
+                .setValueGradientColors("#FFFFFF", "#FF0000")
+                .setSuppressChartRanges(false);
 
         String json = objectMapper.writeValueAsString(params);
 
@@ -555,9 +547,7 @@ public class DynamicSeriesColoringTest {
 
     @Test
     void testOpacityEdgeValues() {
-        DataPointStyle style = new DataPointStyle()
-            .setOpacity(0.0)  
-            .setOpacity(1.0);
+        DataPointStyle style = new DataPointStyle().setOpacity(0.0).setOpacity(1.0);
 
         assertEquals(1.0, style.getOpacity());
     }
@@ -569,8 +559,7 @@ public class DynamicSeriesColoringTest {
         thresholds.put(0, "#CCCCCC");
         thresholds.put(1000, "#00AA00");
 
-        SeriesColorConfiguration config = new SeriesColorConfiguration()
-            .setThresholds(thresholds);
+        SeriesColorConfiguration config = new SeriesColorConfiguration().setThresholds(thresholds);
 
         assertEquals(3, config.getThresholds().size());
     }

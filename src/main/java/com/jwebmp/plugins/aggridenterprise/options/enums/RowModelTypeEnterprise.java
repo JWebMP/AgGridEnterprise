@@ -3,8 +3,7 @@ package com.jwebmp.plugins.aggridenterprise.options.enums;
 /**
  * Supported AG Grid row model types. Enterprise adds serverSide.
  */
-public enum RowModelTypeEnterprise
-{
+public enum RowModelTypeEnterprise {
     CLIENT_SIDE("clientSide"),
     SERVER_SIDE("serverSide"),
     VIEWPORT("viewport"),
@@ -12,19 +11,16 @@ public enum RowModelTypeEnterprise
 
     private final String json;
 
-    RowModelTypeEnterprise(String json)
-    {
+    RowModelTypeEnterprise(String json) {
         this.json = json;
     }
 
-    public String getJson()
-    {
+    public String getJson() {
         return json;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return json;
     }
 }

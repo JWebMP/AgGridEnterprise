@@ -13,8 +13,7 @@ import java.util.Map;
  * This object serialises to a JSON/TS literal that can be passed to api.createCrossFilterChart(params).
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class CreateCrossFilterChartParams extends JavaScriptPart<CreateCrossFilterChartParams>
-{
+public class CreateCrossFilterChartParams extends JavaScriptPart<CreateCrossFilterChartParams> {
     /**
      * Cross-filter chart type: 'column' | 'bar' | 'line' | 'area' | 'pie' | 'donut' | 'bubble' ...
      */
@@ -58,13 +57,11 @@ public class CreateCrossFilterChartParams extends JavaScriptPart<CreateCrossFilt
     @JsonRawValue
     private String chartContainerRaw;
 
-    public String getChartType()
-    {
+    public String getChartType() {
         return chartType;
     }
 
-    public CreateCrossFilterChartParams setChartType(String chartType)
-    {
+    public CreateCrossFilterChartParams setChartType(String chartType) {
         this.chartType = chartType;
         return this;
     }
@@ -72,97 +69,80 @@ public class CreateCrossFilterChartParams extends JavaScriptPart<CreateCrossFilt
     /**
      * Overload to set chart type using the GridChartType enum.
      */
-    public CreateCrossFilterChartParams setChartType(GridChartType chartType)
-    {
+    public CreateCrossFilterChartParams setChartType(GridChartType chartType) {
         this.chartType = chartType == null ? null : chartType.toString();
         return this;
     }
 
-    public ChartParamsCellRange getCellRange()
-    {
+    public ChartParamsCellRange getCellRange() {
         return cellRange;
     }
 
-    public CreateCrossFilterChartParams setCellRange(ChartParamsCellRange cellRange)
-    {
+    public CreateCrossFilterChartParams setCellRange(ChartParamsCellRange cellRange) {
         this.cellRange = cellRange;
         return this;
     }
 
-    public String getAggFunc()
-    {
+    public String getAggFunc() {
         return aggFunc;
     }
 
-    public CreateCrossFilterChartParams setAggFunc(String aggFunc)
-    {
+    public CreateCrossFilterChartParams setAggFunc(String aggFunc) {
         this.aggFunc = aggFunc;
         return this;
     }
 
-    public Object getSort()
-    {
+    public Object getSort() {
         return sort;
     }
 
-    public CreateCrossFilterChartParams setSort(Boolean sort)
-    {
+    public CreateCrossFilterChartParams setSort(Boolean sort) {
         this.sort = sort;
         return this;
     }
 
-    public CreateCrossFilterChartParams setSort(List<SortModelItem> sortItems)
-    {
+    public CreateCrossFilterChartParams setSort(List<SortModelItem> sortItems) {
         this.sort = sortItems;
         return this;
     }
 
-    public Boolean getSuppressChartRanges()
-    {
+    public Boolean getSuppressChartRanges() {
         return suppressChartRanges;
     }
 
-    public CreateCrossFilterChartParams setSuppressChartRanges(Boolean suppressChartRanges)
-    {
+    public CreateCrossFilterChartParams setSuppressChartRanges(Boolean suppressChartRanges) {
         this.suppressChartRanges = suppressChartRanges;
         return this;
     }
 
-    public String getChartThemeName()
-    {
+    public String getChartThemeName() {
         return chartThemeName;
     }
 
-    public CreateCrossFilterChartParams setChartThemeName(String chartThemeName)
-    {
+    public CreateCrossFilterChartParams setChartThemeName(String chartThemeName) {
         this.chartThemeName = chartThemeName;
         return this;
     }
 
-    public Map<String, Object> getChartThemeOverrides()
-    {
+    public Map<String, Object> getChartThemeOverrides() {
         return chartThemeOverrides;
     }
 
-    public CreateCrossFilterChartParams setChartThemeOverrides(Map<String, Object> chartThemeOverrides)
-    {
+    public CreateCrossFilterChartParams setChartThemeOverrides(Map<String, Object> chartThemeOverrides) {
         this.chartThemeOverrides = chartThemeOverrides;
         return this;
     }
 
-    public Boolean getUnlinkChart()
-    {
+    public Boolean getUnlinkChart() {
         return unlinkChart;
     }
 
-    public CreateCrossFilterChartParams setUnlinkChart(Boolean unlinkChart)
-    {
+    public CreateCrossFilterChartParams setUnlinkChart(Boolean unlinkChart) {
         this.unlinkChart = unlinkChart;
         return this;
     }
 
-    public String getChartContainerRaw()
-    {
+    public String getChartContainerRaw() {
         return chartContainerRaw;
     }
 
@@ -170,8 +150,7 @@ public class CreateCrossFilterChartParams extends JavaScriptPart<CreateCrossFilt
      * Set a raw TS expression to identify the container element.
      * Example: setChartContainerTs("document.querySelector('#pieChart') as any");
      */
-    public CreateCrossFilterChartParams setChartContainerTs(String chartContainerTsExpression)
-    {
+    public CreateCrossFilterChartParams setChartContainerTs(String chartContainerTsExpression) {
         this.chartContainerRaw = chartContainerTsExpression;
         return this;
     }

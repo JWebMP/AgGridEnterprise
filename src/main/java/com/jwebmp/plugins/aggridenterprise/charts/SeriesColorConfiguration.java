@@ -15,8 +15,7 @@ import java.util.Map;
  * Supports multiple strategies: solid colors, gradients, ranges, positive/negative, and custom callbacks.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfiguration>
-{
+public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfiguration> {
     @JsonProperty("strategy")
     @Nullable
     private String strategy;
@@ -62,67 +61,51 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     @Nullable
     private String colorFunctionRaw;
 
-    public SeriesColorConfiguration()
-    {
-    }
+    public SeriesColorConfiguration() {}
 
-    public SeriesColorConfiguration(@Nullable SeriesColorStrategy strategy)
-    {
-        if (strategy != null)
-        {
+    public SeriesColorConfiguration(@Nullable SeriesColorStrategy strategy) {
+        if (strategy != null) {
             this.strategy = strategy.getStrategyName();
         }
     }
 
     @Nullable
-    public String getStrategy()
-    {
+    public String getStrategy() {
         return strategy;
     }
 
-    public SeriesColorConfiguration setStrategy(@Nullable SeriesColorStrategy strategy)
-    {
-        if (strategy != null)
-        {
+    public SeriesColorConfiguration setStrategy(@Nullable SeriesColorStrategy strategy) {
+        if (strategy != null) {
             this.strategy = strategy.getStrategyName();
-        }
-        else
-        {
+        } else {
             this.strategy = null;
         }
         return this;
     }
 
-    public SeriesColorConfiguration setStrategy(@Nullable String strategy)
-    {
+    public SeriesColorConfiguration setStrategy(@Nullable String strategy) {
         this.strategy = strategy;
         return this;
     }
 
     @Nullable
-    public List<String> getColorPalette()
-    {
+    public List<String> getColorPalette() {
         return colorPalette;
     }
 
-    public SeriesColorConfiguration setColorPalette(@Nullable List<String> colorPalette)
-    {
+    public SeriesColorConfiguration setColorPalette(@Nullable List<String> colorPalette) {
         this.colorPalette = colorPalette;
         return this;
     }
 
     @Nullable
-    public Map<Number, String> getThresholds()
-    {
+    public Map<Number, String> getThresholds() {
         return thresholds;
     }
 
-    public SeriesColorConfiguration addThreshold(@Nullable Number threshold, @Nullable String color)
-    {
-        if (threshold != null && color != null)
-        {
-            if (this.thresholds == null)
-            {
+    public SeriesColorConfiguration addThreshold(@Nullable Number threshold, @Nullable String color) {
+        if (threshold != null && color != null) {
+            if (this.thresholds == null) {
                 this.thresholds = new LinkedHashMap<>();
             }
             this.thresholds.put(threshold, color);
@@ -130,56 +113,47 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
         return this;
     }
 
-    public SeriesColorConfiguration setThresholds(@Nullable Map<Number, String> thresholds)
-    {
+    public SeriesColorConfiguration setThresholds(@Nullable Map<Number, String> thresholds) {
         this.thresholds = thresholds;
         return this;
     }
 
     @Nullable
-    public Number getMinValue()
-    {
+    public Number getMinValue() {
         return minValue;
     }
 
-    public SeriesColorConfiguration setMinValue(@Nullable Number minValue)
-    {
+    public SeriesColorConfiguration setMinValue(@Nullable Number minValue) {
         this.minValue = minValue;
         return this;
     }
 
     @Nullable
-    public Number getMaxValue()
-    {
+    public Number getMaxValue() {
         return maxValue;
     }
 
-    public SeriesColorConfiguration setMaxValue(@Nullable Number maxValue)
-    {
+    public SeriesColorConfiguration setMaxValue(@Nullable Number maxValue) {
         this.maxValue = maxValue;
         return this;
     }
 
     @Nullable
-    public String getMinColor()
-    {
+    public String getMinColor() {
         return minColor;
     }
 
-    public SeriesColorConfiguration setMinColor(@Nullable String minColor)
-    {
+    public SeriesColorConfiguration setMinColor(@Nullable String minColor) {
         this.minColor = minColor;
         return this;
     }
 
     @Nullable
-    public String getMaxColor()
-    {
+    public String getMaxColor() {
         return maxColor;
     }
 
-    public SeriesColorConfiguration setMaxColor(@Nullable String maxColor)
-    {
+    public SeriesColorConfiguration setMaxColor(@Nullable String maxColor) {
         this.maxColor = maxColor;
         return this;
     }
@@ -187,8 +161,7 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     /**
      * Convenience method to set VALUE_GRADIENT strategy with min and max colors.
      */
-    public SeriesColorConfiguration setValueGradientColors(@Nullable String minColor, @Nullable String maxColor)
-    {
+    public SeriesColorConfiguration setValueGradientColors(@Nullable String minColor, @Nullable String maxColor) {
         setStrategy(SeriesColorStrategy.VALUE_GRADIENT);
         setMinColor(minColor);
         setMaxColor(maxColor);
@@ -198,45 +171,38 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     /**
      * Convenience method to set VALUE_RANGE strategy with threshold-based colors.
      */
-    public SeriesColorConfiguration setValueRangeColors(@Nullable Map<Number, String> thresholds)
-    {
+    public SeriesColorConfiguration setValueRangeColors(@Nullable Map<Number, String> thresholds) {
         setStrategy(SeriesColorStrategy.VALUE_RANGE);
         setThresholds(thresholds);
         return this;
     }
 
     @Nullable
-    public String getPositiveColor()
-    {
+    public String getPositiveColor() {
         return positiveColor;
     }
 
-    public SeriesColorConfiguration setPositiveColor(@Nullable String positiveColor)
-    {
+    public SeriesColorConfiguration setPositiveColor(@Nullable String positiveColor) {
         this.positiveColor = positiveColor;
         return this;
     }
 
     @Nullable
-    public String getNegativeColor()
-    {
+    public String getNegativeColor() {
         return negativeColor;
     }
 
-    public SeriesColorConfiguration setNegativeColor(@Nullable String negativeColor)
-    {
+    public SeriesColorConfiguration setNegativeColor(@Nullable String negativeColor) {
         this.negativeColor = negativeColor;
         return this;
     }
 
     @Nullable
-    public String getZeroColor()
-    {
+    public String getZeroColor() {
         return zeroColor;
     }
 
-    public SeriesColorConfiguration setZeroColor(@Nullable String zeroColor)
-    {
+    public SeriesColorConfiguration setZeroColor(@Nullable String zeroColor) {
         this.zeroColor = zeroColor;
         return this;
     }
@@ -244,16 +210,16 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     /**
      * Convenience method to set POSITIVE_NEGATIVE strategy with color options.
      */
-    public SeriesColorConfiguration setPositiveNegativeColors(@Nullable String positiveColor, @Nullable String negativeColor)
-    {
+    public SeriesColorConfiguration setPositiveNegativeColors(
+            @Nullable String positiveColor, @Nullable String negativeColor) {
         return setPositiveNegativeColors(positiveColor, negativeColor, null);
     }
 
     /**
      * Convenience method to set POSITIVE_NEGATIVE strategy with all color options.
      */
-    public SeriesColorConfiguration setPositiveNegativeColors(@Nullable String positiveColor, @Nullable String negativeColor, @Nullable String zeroColor)
-    {
+    public SeriesColorConfiguration setPositiveNegativeColors(
+            @Nullable String positiveColor, @Nullable String negativeColor, @Nullable String zeroColor) {
         setStrategy(SeriesColorStrategy.POSITIVE_NEGATIVE);
         setPositiveColor(positiveColor);
         setNegativeColor(negativeColor);
@@ -262,13 +228,11 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     }
 
     @Nullable
-    public String getColorFunctionRaw()
-    {
+    public String getColorFunctionRaw() {
         return colorFunctionRaw;
     }
 
-    public SeriesColorConfiguration setColorFunctionRaw(@Nullable String colorFunctionRaw)
-    {
+    public SeriesColorConfiguration setColorFunctionRaw(@Nullable String colorFunctionRaw) {
         this.colorFunctionRaw = colorFunctionRaw;
         return this;
     }
@@ -277,8 +241,7 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
      * Convenience method to set CUSTOM_CALLBACK strategy with a raw JS function.
      * Example: setCustomColorFunction("(value) => value > 100 ? 'green' : 'red'")
      */
-    public SeriesColorConfiguration setCustomColorFunction(@Nullable String colorFunction)
-    {
+    public SeriesColorConfiguration setCustomColorFunction(@Nullable String colorFunction) {
         setStrategy(SeriesColorStrategy.CUSTOM_CALLBACK);
         setColorFunctionRaw(colorFunction);
         return this;

@@ -13,11 +13,13 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  *
  * @param <J> Generic type for fluent builder pattern (CRTP)
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
-        extends com.jwebmp.plugins.aggrid.options.ServerSideRowModelOptions<J>
-{
+        extends com.jwebmp.plugins.aggrid.options.ServerSideRowModelOptions<J> {
     @JsonIgnore
     private transient J parent;
 
@@ -30,12 +32,9 @@ public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
 
     // ===== Constructors & Parent Management =====
 
-    public ServerSideRowModelOptions()
-    {
-    }
+    public ServerSideRowModelOptions() {}
 
-    public ServerSideRowModelOptions(J parent)
-    {
+    public ServerSideRowModelOptions(J parent) {
         this.parent = parent;
     }
 
@@ -44,31 +43,26 @@ public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
      *
      * @return parent options object
      */
-    public J parent()
-    {
+    public J parent() {
         return parent;
     }
 
-    public J getParent()
-    {
+    public J getParent() {
         return parent;
     }
 
-    public ServerSideRowModelOptions<J> setParent(J parent)
-    {
+    public ServerSideRowModelOptions<J> setParent(J parent) {
         this.parent = parent;
         return this;
     }
 
     // ===== Property Getters & Fluent Setters =====
 
-    public Boolean getSuppressServerSideInfiniteScroll()
-    {
+    public Boolean getSuppressServerSideInfiniteScroll() {
         return suppressServerSideInfiniteScroll;
     }
 
-    public ServerSideRowModelOptions<J> setSuppressServerSideInfiniteScroll(Boolean suppressServerSideInfiniteScroll)
-    {
+    public ServerSideRowModelOptions<J> setSuppressServerSideInfiniteScroll(Boolean suppressServerSideInfiniteScroll) {
         this.suppressServerSideInfiniteScroll = suppressServerSideInfiniteScroll;
         return this;
     }

@@ -9,16 +9,21 @@ import com.jwebmp.plugins.aggrid.options.filters.IFilterParams;
 /**
  * Definition of a child filter inside a Multi Filter.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
 
     @JsonProperty("display")
     MultiFilterDisplay getDisplay();
+
     J setDisplay(MultiFilterDisplay display);
 
     @JsonProperty("title")
     String getTitle();
+
     J setTitle(String title);
 
     /**
@@ -26,6 +31,7 @@ public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
      */
     @JsonProperty("filter")
     String getFilter();
+
     J setFilter(String filterKey);
 
     /**
@@ -33,6 +39,7 @@ public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
      */
     @JsonProperty("filterParams")
     IFilterParams<?> getFilterParams();
+
     J setFilterParams(IFilterParams<?> params);
 
     /**
@@ -40,6 +47,7 @@ public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
      */
     @JsonProperty("floatingFilterComponent")
     String getFloatingFilterComponent();
+
     J setFloatingFilterComponent(String componentKey);
 
     /**
@@ -48,6 +56,7 @@ public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
     @JsonProperty("floatingFilterComponentParams")
     @JsonRawValue
     String getFloatingFilterComponentParams();
+
     J setFloatingFilterComponentParams(String paramsRawJs);
 
     /**
@@ -55,5 +64,6 @@ public interface IMultiFilterDef<J extends IMultiFilterDef<J>> {
      */
     @JsonProperty("filterValueGetter")
     com.jwebmp.plugins.aggrid.options.selectors.FieldSelector getFilterValueGetter();
+
     J setFilterValueGetter(com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter);
 }

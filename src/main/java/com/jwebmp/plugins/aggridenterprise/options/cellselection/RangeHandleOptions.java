@@ -8,7 +8,10 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  * Configuration for the Range Handle behaviour in Cell Selection.
  * Serializes to: { "mode": "range" }
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public final class RangeHandleOptions implements ISelectionHandleOptions<RangeHandleOptions> {
 

@@ -4,8 +4,7 @@ package com.jwebmp.plugins.aggridenterprise.options;
  * Enum for row grouping display types in AG Grid Enterprise.
  * Controls how grouped rows are rendered.
  */
-public enum RowGroupingDisplayType
-{
+public enum RowGroupingDisplayType {
     SINGLE_COLUMN("singleColumn"),
     MULTIPLE_COLUMNS("multipleColumns"),
     GROUP_ROWS("groupRows"),
@@ -13,19 +12,16 @@ public enum RowGroupingDisplayType
 
     private final String json;
 
-    RowGroupingDisplayType(String json)
-    {
+    RowGroupingDisplayType(String json) {
         this.json = json;
     }
 
-    public String getJson()
-    {
+    public String getJson() {
         return json;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return json;
     }
 }
