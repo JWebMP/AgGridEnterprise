@@ -6,6 +6,9 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import org.jspecify.annotations.Nullable;
 
+import tools.jackson.databind.annotation.JsonDeserialize;
+
+import java.math.BigDecimal;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +28,7 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     private List<String> colorPalette;
 
     @JsonProperty("thresholds")
+    @JsonDeserialize(keyAs = BigDecimal.class)
     @Nullable
     private Map<Number, String> thresholds;
 
@@ -113,6 +117,7 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
         return this;
     }
 
+    @JsonDeserialize(keyAs = BigDecimal.class)
     public SeriesColorConfiguration setThresholds(@Nullable Map<Number, String> thresholds) {
         this.thresholds = thresholds;
         return this;
@@ -171,6 +176,7 @@ public class SeriesColorConfiguration extends JavaScriptPart<SeriesColorConfigur
     /**
      * Convenience method to set VALUE_RANGE strategy with threshold-based colors.
      */
+    @JsonDeserialize(keyAs = BigDecimal.class)
     public SeriesColorConfiguration setValueRangeColors(@Nullable Map<Number, String> thresholds) {
         setStrategy(SeriesColorStrategy.VALUE_RANGE);
         setThresholds(thresholds);

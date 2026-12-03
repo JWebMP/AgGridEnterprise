@@ -7,6 +7,8 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 import java.util.List;
 import java.util.Map;
+import java.math.BigDecimal;
+import tools.jackson.databind.annotation.JsonDeserialize;
 
 /**
  * Java representation of AG Grid's CreateRangeChartParams for JWebMP.
@@ -184,6 +186,7 @@ public class CreateRangeChartParams extends JavaScriptPart<CreateRangeChartParam
      * Convenience method to enable VALUE_RANGE series coloring.
      * Maps specific value thresholds to corresponding colors.
      */
+    @JsonDeserialize(keyAs = BigDecimal.class)
     public CreateRangeChartParams setValueRangeColors(Map<Number, String> thresholds) {
         if (this.seriesColorConfig == null) {
             this.seriesColorConfig = new SeriesColorConfiguration();

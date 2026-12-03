@@ -334,6 +334,12 @@ public class DynamicSeriesColoringTest {
     }
 
     @Test
+    void deserializeDecimalThreshold() throws Exception {
+        var config = objectMapper.readValue("{\"thresholds\":{\"2.75\":\"blue\"}}", SeriesColorConfiguration.class);
+        assertEquals("blue", config.getThresholds().get(new java.math.BigDecimal("2.75")));
+    }
+
+    @Test
     void testSeriesColorConfigurationJsonDeserialization() throws Exception {
         String json = "{\"strategy\":\"valueGradient\",\"minColor\":\"#FFFFFF\",\"maxColor\":\"#FF0000\"}";
         SeriesColorConfiguration config = objectMapper.readValue(json, SeriesColorConfiguration.class);
