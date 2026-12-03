@@ -72,7 +72,7 @@ public interface ISetFilterParams<J extends ISetFilterParams<J>> extends IFilter
 
     /**
      * Function or Array for Set Filter values.
-     * Use setValuesRaw for a raw JS callback or array literal; or setValues(List<String>) for convenience.
+     * Use setValuesRaw for a raw JS callback or array literal; or {@code setValues(List<String>)} for convenience.
      */
     String getValues();
 

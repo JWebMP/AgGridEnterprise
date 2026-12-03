@@ -6,7 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
- * AG Grid Enterprise: Row Grouping & Aggregation Configuration Module
+ * AG Grid Enterprise: Row Grouping and Aggregation Configuration Module
  *
  * Encapsulates all row grouping options including hierarchical grouping, aggregation totals,
  * display customization, and rendering callbacks. This is the largest module with 22+ properties.

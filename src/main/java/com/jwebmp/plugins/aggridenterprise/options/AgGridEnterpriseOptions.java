@@ -175,7 +175,7 @@ public class AgGridEnterpriseOptions<J extends AgGridEnterpriseOptions<J>> exten
     private AggregationOptions<?> aggregation = new AggregationOptions<>();
 
     /**
-     * SideBar & StatusBar Configuration Module
+     * SideBar and StatusBar Configuration Module
      * Encapsulates UI panel configuration (sideBar, statusBar, allowDragFromColumnsToolPanel)
      */
     @JsonUnwrapped
