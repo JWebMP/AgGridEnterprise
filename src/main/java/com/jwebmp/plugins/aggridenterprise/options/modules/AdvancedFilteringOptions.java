@@ -62,9 +62,9 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
         return parent;
     }
 
-    public AdvancedFilteringOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -73,27 +73,27 @@ public class AdvancedFilteringOptions<J extends AdvancedFilteringOptions<J>>
         return includeHiddenColumnsInAdvancedFilter;
     }
 
-    public AdvancedFilteringOptions<J> setIncludeHiddenColumnsInAdvancedFilter(
+    public J setIncludeHiddenColumnsInAdvancedFilter(
             Boolean includeHiddenColumnsInAdvancedFilter) {
         this.includeHiddenColumnsInAdvancedFilter = includeHiddenColumnsInAdvancedFilter;
-        return this;
+        return (J) this;
     }
 
     public Object getAdvancedFilterParent() {
         return advancedFilterParent;
     }
 
-    public AdvancedFilteringOptions<J> setAdvancedFilterParent(Object advancedFilterParent) {
+    public J setAdvancedFilterParent(Object advancedFilterParent) {
         this.advancedFilterParent = advancedFilterParent;
-        return this;
+        return (J) this;
     }
 
     public Object getAdvancedFilterParams() {
         return advancedFilterParams;
     }
 
-    public AdvancedFilteringOptions<J> setAdvancedFilterParams(Object advancedFilterParams) {
+    public J setAdvancedFilterParams(Object advancedFilterParams) {
         this.advancedFilterParams = advancedFilterParams;
-        return this;
+        return (J) this;
     }
 }

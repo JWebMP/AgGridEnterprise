@@ -51,9 +51,9 @@ public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
         return parent;
     }
 
-    public ServerSideRowModelOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -62,8 +62,8 @@ public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
         return suppressServerSideInfiniteScroll;
     }
 
-    public ServerSideRowModelOptions<J> setSuppressServerSideInfiniteScroll(Boolean suppressServerSideInfiniteScroll) {
+    public J setSuppressServerSideInfiniteScroll(Boolean suppressServerSideInfiniteScroll) {
         this.suppressServerSideInfiniteScroll = suppressServerSideInfiniteScroll;
-        return this;
+        return (J) this;
     }
 }

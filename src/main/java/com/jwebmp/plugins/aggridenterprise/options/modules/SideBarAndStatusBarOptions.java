@@ -61,9 +61,9 @@ public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
         return parent;
     }
 
-    public SideBarAndStatusBarOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -72,26 +72,26 @@ public class SideBarAndStatusBarOptions<J extends SideBarAndStatusBarOptions<J>>
         return allowDragFromColumnsToolPanel;
     }
 
-    public SideBarAndStatusBarOptions<J> setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel) {
+    public J setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel) {
         this.allowDragFromColumnsToolPanel = allowDragFromColumnsToolPanel;
-        return this;
+        return (J) this;
     }
 
     public Object getStatusBar() {
         return statusBar;
     }
 
-    public SideBarAndStatusBarOptions<J> setStatusBar(Object statusBar) {
+    public J setStatusBar(Object statusBar) {
         this.statusBar = statusBar;
-        return this;
+        return (J) this;
     }
 
     public Object getSideBar() {
         return sideBar;
     }
 
-    public SideBarAndStatusBarOptions<J> setSideBar(Object sideBar) {
+    public J setSideBar(Object sideBar) {
         this.sideBar = sideBar;
-        return this;
+        return (J) this;
     }
 }

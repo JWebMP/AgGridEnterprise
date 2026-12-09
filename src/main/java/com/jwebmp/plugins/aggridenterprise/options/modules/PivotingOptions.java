@@ -56,9 +56,9 @@ public class PivotingOptions<J extends PivotingOptions<J>>
         return parent;
     }
 
-    public PivotingOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -67,17 +67,17 @@ public class PivotingOptions<J extends PivotingOptions<J>>
         return onPivotMaxColumnsExceeded;
     }
 
-    public PivotingOptions<J> setOnPivotMaxColumnsExceeded(Object onPivotMaxColumnsExceeded) {
+    public J setOnPivotMaxColumnsExceeded(Object onPivotMaxColumnsExceeded) {
         this.onPivotMaxColumnsExceeded = onPivotMaxColumnsExceeded;
-        return this;
+        return (J) this;
     }
 
     public Boolean getFunctionsReadOnly() {
         return functionsReadOnly;
     }
 
-    public PivotingOptions<J> setFunctionsReadOnly(Boolean functionsReadOnly) {
+    public J setFunctionsReadOnly(Boolean functionsReadOnly) {
         this.functionsReadOnly = functionsReadOnly;
-        return this;
+        return (J) this;
     }
 }

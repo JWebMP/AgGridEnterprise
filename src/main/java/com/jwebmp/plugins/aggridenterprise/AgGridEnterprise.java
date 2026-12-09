@@ -413,7 +413,10 @@ public abstract class AgGridEnterprise<J extends AgGridEnterprise<J>> extends Ag
         // provide a field to be picked up by custom boot code in apps; not enforced here
         getOptions();
         // expose as attribute for Angular binding if a user binds it
-        addAttribute("[licenseKey]", "'" + key.replace("'", "\\'") + "'");
+        // a null or blank key is ignored instead of failing with a NullPointerException
+        if (key != null && !key.isBlank()) {
+            addAttribute("[licenseKey]", "'" + key.replace("\\", "\\\\").replace("'", "\\'") + "'");
+        }
         return (J) this;
     }
 

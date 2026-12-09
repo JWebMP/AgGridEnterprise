@@ -49,9 +49,9 @@ public class RangeSelectionOptions<J extends RangeSelectionOptions<J>> {
         return parent;
     }
 
-    public RangeSelectionOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -60,8 +60,8 @@ public class RangeSelectionOptions<J extends RangeSelectionOptions<J>> {
         return enableRangeSelection;
     }
 
-    public RangeSelectionOptions<J> setEnableRangeSelection(Boolean enableRangeSelection) {
+    public J setEnableRangeSelection(Boolean enableRangeSelection) {
         this.enableRangeSelection = enableRangeSelection;
-        return this;
+        return (J) this;
     }
 }

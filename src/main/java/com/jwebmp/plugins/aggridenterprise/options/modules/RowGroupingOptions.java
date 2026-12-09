@@ -50,9 +50,9 @@ public class RowGroupingOptions<J extends RowGroupingOptions<J>>
         return parent;
     }
 
-    public RowGroupingOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -61,8 +61,8 @@ public class RowGroupingOptions<J extends RowGroupingOptions<J>>
         return suppressDragLeaveHidesColumns;
     }
 
-    public RowGroupingOptions<J> setSuppressDragLeaveHidesColumns(Boolean suppressDragLeaveHidesColumns) {
+    public J setSuppressDragLeaveHidesColumns(Boolean suppressDragLeaveHidesColumns) {
         this.suppressDragLeaveHidesColumns = suppressDragLeaveHidesColumns;
-        return this;
+        return (J) this;
     }
 }

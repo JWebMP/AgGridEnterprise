@@ -50,9 +50,9 @@ public class AggregationOptions<J extends AggregationOptions<J>> {
         return parent;
     }
 
-    public AggregationOptions<J> setParent(J parent) {
+    public J setParent(J parent) {
         this.parent = parent;
-        return this;
+        return (J) this;
     }
 
     // ===== Property Getters & Fluent Setters =====
@@ -61,8 +61,8 @@ public class AggregationOptions<J extends AggregationOptions<J>> {
         return suppressSetFilterByDefault;
     }
 
-    public AggregationOptions<J> setSuppressSetFilterByDefault(Boolean suppressSetFilterByDefault) {
+    public J setSuppressSetFilterByDefault(Boolean suppressSetFilterByDefault) {
         this.suppressSetFilterByDefault = suppressSetFilterByDefault;
-        return this;
+        return (J) this;
     }
 }
